@@ -11,6 +11,17 @@ article{position:relative}summary>div:first-child{padding-left:42px}
 .heart:hover{background:#edf5f6}.heart[aria-pressed=true]{color:#b52450}.heart[aria-pressed=true] svg{fill:currentColor}
 #notice:not(:empty){position:sticky;top:8px;z-index:2;background:#fff3dd;padding:12px}
 @media(max-width:720px){.heart{left:4px;top:12px}summary>div:first-child{padding-left:36px;overflow-wrap:anywhere}}
+
+.equip{grid-column:1/-1;border-top:1px solid #ccd9e3;padding-top:12px;min-width:0}
+.equip button{display:flex;justify-content:space-between;width:100%;padding:10px 0;text-align:left;border-bottom:1px solid #dfe8ee}
+.equip button:after{content:'＋'}.equip button[aria-expanded=true]:after{content:'−'}
+.equip ul{padding-left:22px;columns:2 340px;overflow-wrap:anywhere;font-size:15px}
+.equip li{break-inside:avoid;margin-bottom:7px}
+.equip li.match{font-weight:bold;color:#006c68}
+.search{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.search label{flex:1 1 270px}.search span{display:flex;flex-wrap:wrap;gap:6px;align-self:end}
+.search button{border:1px solid #adc5cd;border-radius:20px;padding:8px 12px;font-size:14px}
+.search button[aria-pressed=true]{background:#006c68;color:white}
 </style>
 <header><div class="wrap"><div><small>Volkswagen ID.4 &amp; ID.7</small><h1>Ratenvergleich</h1><p>Gebrauchtwagen ab EZ 2026 · Stand 29.12.2026</p></div>
 <svg viewBox="0 0 370 100" fill="none" stroke="#90e5df" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 76Q7 60 17 51L25 29 18 24Q96 7 164 15Q197 17 243 41Q325 46 348 59L357 78 318 81A28 28 0 0 0 262 80H100A28 28 0 0 0 44 80Z M52 31Q92 20 123 22L126 42 65 40Z M135 22Q182 20 224 42H139Z M118 70H249 M307 54L342 59 M14 52L44 50"/><g stroke="white"><circle cx="72" cy="76" r="21"/><circle cx="290" cy="76" r="21"/><circle cx="72" cy="76" r="10"/><circle cx="290" cy="76" r="10"/></g></svg></div></header>
@@ -20,8 +31,10 @@ article{position:relative}summary>div:first-child{padding-left:42px}
 <label>Max. Rate in €<input id="rate" type="number" min="0" step="any" placeholder="Beliebig"></label>
 <label>Max. Anzahlung in €<input id="down" type="number" min="0" step="any" placeholder="Beliebig"></label>
 <label>Ort, PLZ oder Händler<input id="city" type="search" placeholder="z. B. Karlsruhe"></label></form>
+<div class="search"><label>Ausstattung<input type="search" form="filters" id="features" placeholder="Mehrere Begriffe mit Komma trennen"></label>
+<span id="quick"></span></div>
 <div class="line"><label><input id="region" type="checkbox" form="filters">ID.7 ab 80 kWh · Heckantrieb · 500 km um Karlsruhe</label><label><input id="saved" type="checkbox" form="filters">Nur Favoriten <span id="total"></span></label><button form="filters" type="reset">Zurücksetzen</button></div>
 <div class="bar"><strong id="count" aria-live="polite"></strong><select id="sort" aria-label="Sortierung"><option value="Rate">Rate ↑ günstigste zuerst</option><option value="-Rate">Rate ↓ höchste zuerst</option><option value="Anzahlung">Anzahlung ↑</option><option value="Schlussrate">Schlussrate ↑</option><option value="Kaufpreis">Kaufpreis ↑</option><option value="km">Kilometerstand ↑</option></select></div>
 <div id="notice" role="status"></div><div id="results"></div><button id="next">Mehr anzeigen</button>
-<footer>Favoriten bleiben in diesem Browser gespeichert, bis du sie entfernst oder die Websitedaten löschst. Unabhängige Auswertung der VW-Fahrzeugsuche vom 29.12.2026. Pro Fahrzeug ist das voreingestellte Beispiel erfasst. Eine Rate fehlt und steht bei Ratensortierung am Ende. Die Gesamtsumme umfasst die Anzahlung und bei Finanzierung auch die Schlussrate. Beim Leasing bleibt das Fahrzeug im Eigentum des Leasinggebers. Preise und Verfügbarkeit bitte im jeweiligen VW-Inserat prüfen.</footer></main>
-<script src="angebote.js"></script><script src="vergleich.js?v=2"></script></html>
+<footer>Ausstattung laut VW-Inseraten vom 30.12.2026. Fehlende Angaben lassen keinen sicheren Rückschluss auf die Ausstattung zu. Favoriten bleiben in diesem Browser gespeichert, bis du sie entfernst oder die Websitedaten löschst. Unabhängige Auswertung der VW-Fahrzeugsuche vom 29.12.2026. Pro Fahrzeug ist das voreingestellte Beispiel erfasst. Eine Rate fehlt und steht bei Ratensortierung am Ende. Die Gesamtsumme umfasst die Anzahlung und bei Finanzierung auch die Schlussrate. Beim Leasing bleibt das Fahrzeug im Eigentum des Leasinggebers. Preise und Verfügbarkeit bitte im jeweiligen VW-Inserat prüfen.</footer></main>
+<script src="angebote.js"></script><script src="ausstattung.js"></script><script src="vergleich.js?v=3"></script></html>

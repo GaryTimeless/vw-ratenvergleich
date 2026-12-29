@@ -46,6 +46,52 @@ $('results').addEventListener('click',event=>{
  }catch{warnStorage()}
  updateSaved()
 })
+const normalize=s=>s.toLowerCase().replace(/anhängerkupplung|anhaengerkupplung/g,'ahk').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'')
+const terms=equipment.labels.map(text=>{
+ let value=normalize(text)
+ if(/anhaenge(rvorrichtung|vorrichtung|rkupplung|kupplung)/.test(value)&&!/vorbereitung/.test(value))value+=' ahk anhaengerkupplung'
+ if(value.includes('headupdisplay'))value+=' hud'
+ if(value.includes('areaview'))value+=' 360kamera'
+ if(/vordersitze.*beheizbar/.test(value))value+=' sitzheizung'
+ return value
+})
+const index=new Map(angebote.map(x=>[carId(x),Object.values(equipment.vehicles[carId(x)]||{}).flat().map(i=>terms[i]).join('|')]))
+const splitFeatures=()=>$('features').value.split(',').map(s=>s.trim()).filter(Boolean)
+let active=[]
+for(const title of ['Wärmepumpe','AHK','Head-up-Display','Panoramadach','Area View']){
+ const btn=document.createElement('button')
+ btn.textContent=title
+ btn.onclick=()=>{
+  const keys=splitFeatures(),pos=keys.findIndex(x=>normalize(x)===normalize(title))
+  if(pos<0)keys.push(title)
+  else keys.splice(pos,1)
+  $('features').value=keys.join(', ')
+  render()
+ }
+ $('quick').append(btn)
+}
+function featurePanel(id){
+ const groups=equipment.vehicles[id]
+ if(!groups)return 'Keine Ausstattungsangaben verfügbar.'
+ return ['Sonderausstattung','Serienausstattung','Weitere Ausstattung','Ausstattung','Inseratstitel'].filter(k=>groups[k]).map(k=>{
+  const items=groups[k],matches=i=>active.some(t=>terms[i].includes(t))
+  const open=items.some(matches)
+  return `<button aria-expanded="${open}">${k} (${items.length})</button><ul ${open?'':'hidden'}>${items.map(i=>`<li class="${matches(i)?'match':''}">${esc(equipment.labels[i])}</li>`).join('')}</ul>`
+ }).join('')
+}
+$('results').addEventListener('toggle',event=>{
+ const d=event.target
+ if(!d.open)return
+ const panel=d.querySelector('.equip')
+ if(panel&&!panel.childElementCount)panel.innerHTML=featurePanel(panel.dataset.id)
+},true)
+$('results').addEventListener('click',event=>{
+ const btn=event.target.closest('.equip button')
+ if(!btn)return
+ const list=btn.nextElementSibling
+ list.hidden=!list.hidden
+ btn.setAttribute('aria-expanded',!list.hidden)
+})
 function card(x){
  const credit=x.Art==='Credit'
  const label=credit?'Finanzierung':x.Art==='Lease'?'Leasing':'Rate fehlt'
@@ -58,7 +104,7 @@ function card(x){
  <div class="term"><small>${x.Monate?x.Monate+' Monate':'Laufzeit offen'}</small>${num(x.kmJahr)} km/Jahr</div></summary>
  <section class="more">${item('Händler',esc(x.Händler))}${item('Erstzulassung',x.EZ.split('-').reverse().join('/'))}${item('Kilometerstand',num(x.km)+' km')}${item('Akku',num(x.kWh)+' kWh')}
  ${item('Kaufpreis',eur(x.Kaufpreis))}${item('Anzahl der Raten',num(x.Ratenzahl))}${credit?item('Effektiver Jahreszins',num(x.Effektivzins)+' %')+item('Gesamt inkl. Anzahlung',eur(x.Gesamt)):''}
- <a href="${x.URL}" target="_blank" rel="noopener noreferrer">VW-Inserat öffnen ↗</a></section></details></article>`
+ <a href="${x.URL}" target="_blank" rel="noopener noreferrer">VW-Inserat öffnen ↗</a><div class="equip" data-id="${carId(x)}"></div></section></details></article>`
 }
 let rows=[],shown=0
 function more(){
@@ -70,7 +116,9 @@ function more(){
 function render(){
  const m=$('model').value,t=$('type').value,s=$('sort').value,k=s.replace('-',''),q=$('city').value.trim().toLowerCase()
  const ok=(id,v)=>$(id).value===''||(v!=null&&+v<=+$(id).value)
- rows=angebote.filter(x=>(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q))
+ active=splitFeatures().map(normalize).filter(Boolean)
+ for(const btn of $('quick').children)btn.setAttribute('aria-pressed',active.includes(normalize(btn.textContent)))
+ rows=angebote.filter(x=>active.every(t=>index.get(carId(x)).includes(t))&&(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q))
  rows.sort((a,b)=>a[k]==null||b[k]==null?Number(a[k]==null)-Number(b[k]==null):(a[k]-b[k])*(s.startsWith('-')?-1:1))
  $('count').textContent=rows.length+(rows.length===1?' Angebot':' Angebote')
  $('results').textContent=rows.length?'':$('saved').checked&&$('total').textContent==='(0)'?'Noch keine Favoriten. Deaktiviere „Nur Favoriten“ und tippe bei einem Fahrzeug auf das Herz.':'Keine passenden Angebote. Erhöhe die Preisgrenze oder setze die Filter zurück.'
