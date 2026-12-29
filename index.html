@@ -22,19 +22,32 @@ article{position:relative}summary>div:first-child{padding-left:42px}
 .search label{flex:1 1 270px}.search span{display:flex;flex-wrap:wrap;gap:6px;align-self:end}
 .search button{border:1px solid #adc5cd;border-radius:20px;padding:8px 12px;font-size:14px}
 .search button[aria-pressed=true]{background:#006c68;color:white}
+
+.condition{display:flex;gap:4px;padding:4px;background:#dce7ef;border-radius:12px;width:fit-content;margin-top:20px}
+.condition input{position:absolute;width:1px;height:1px;opacity:0}
+.condition span{display:block;padding:10px 18px;cursor:pointer;border-radius:9px}
+.condition input:checked+span{background:#102b51;color:white}
+.condition input:focus-visible+span{outline:3px solid #009887}
+.kind{font-size:13px;font-weight:600;color:#52657c}
+.kind.new{color:#006c68}
+@media(max-width:520px){.condition{width:100%}.condition label{flex:auto;text-align:center;font-size:13px}.condition span{padding:10px 4px}}
 </style>
-<header><div class="wrap"><div><small>Volkswagen ID.4 &amp; ID.7</small><h1>Ratenvergleich</h1><p>Gebrauchtwagen ab EZ 2026 · Stand 29.12.2026</p></div>
+<header><div class="wrap"><div><small>Volkswagen ID.4 &amp; ID.7</small><h1>Ratenvergleich</h1><p>Neuwagen und Gebrauchtwagen ab EZ 2026</p></div>
 <svg viewBox="0 0 370 100" fill="none" stroke="#90e5df" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 76Q7 60 17 51L25 29 18 24Q96 7 164 15Q197 17 243 41Q325 46 348 59L357 78 318 81A28 28 0 0 0 262 80H100A28 28 0 0 0 44 80Z M52 31Q92 20 123 22L126 42 65 40Z M135 22Q182 20 224 42H139Z M118 70H249 M307 54L342 59 M14 52L44 50"/><g stroke="white"><circle cx="72" cy="76" r="21"/><circle cx="290" cy="76" r="21"/><circle cx="72" cy="76" r="10"/><circle cx="290" cy="76" r="10"/></g></svg></div></header>
-<main><form id="filters">
+<main><div class="condition" role="group" aria-label="Fahrzeugart">
+<label><input form="filters" type="radio" name="condition" value="all" checked><span>Alle</span></label>
+<label><input form="filters" type="radio" name="condition" value="new"><span>Neuwagen</span></label>
+<label><input form="filters" type="radio" name="condition" value="used"><span>Gebrauchtwagen</span></label>
+</div><form id="filters">
 <label>Modell<select id="model"><option value="">Alle Modelle</option><option value="4">ID.4 · alle</option><option value="7">ID.7 · alle</option><option value="T">ID.7 Tourer · alle</option></select></label>
 <label>Vertragsart<select id="type"><option value="">Alle</option><option value="Credit">Finanzierung</option><option value="Lease">Leasing</option></select></label>
 <label>Max. Rate in €<input id="rate" type="number" min="0" step="any" placeholder="Beliebig"></label>
-<label>Max. Anzahlung in €<input id="down" type="number" min="0" step="any" placeholder="Beliebig"></label>
+<label>Max. Einmalzahlung in €<input id="down" type="number" min="0" step="any" placeholder="Anzahlung / Leasing" title="Anzahlung bei Finanzierung oder Sonderzahlung bei Leasing"></label>
 <label>Ort, PLZ oder Händler<input id="city" type="search" placeholder="z. B. Karlsruhe"></label></form>
 <div class="search"><label>Ausstattung<input type="search" form="filters" id="features" placeholder="Mehrere Begriffe mit Komma trennen"></label>
 <span id="quick"></span></div>
 <div class="line"><label><input id="region" type="checkbox" form="filters">ID.7 ab 80 kWh · Heckantrieb · 500 km um Karlsruhe</label><label><input id="saved" type="checkbox" form="filters">Nur Favoriten <span id="total"></span></label><button form="filters" type="reset">Zurücksetzen</button></div>
-<div class="bar"><strong id="count" aria-live="polite"></strong><select id="sort" aria-label="Sortierung"><option value="Rate">Rate ↑ günstigste zuerst</option><option value="-Rate">Rate ↓ höchste zuerst</option><option value="Anzahlung">Anzahlung ↑</option><option value="Schlussrate">Schlussrate ↑</option><option value="Kaufpreis">Kaufpreis ↑</option><option value="km">Kilometerstand ↑</option></select></div>
+<div class="bar"><strong id="count" aria-live="polite"></strong><select id="sort" aria-label="Sortierung"><option value="Rate">Rate ↑ günstigste zuerst</option><option value="-Rate">Rate ↓ höchste zuerst</option><option value="Anzahlung">Einmalzahlung ↑</option><option value="Schlussrate">Schlussrate ↑</option><option value="Kaufpreis">Kaufpreis ↑</option><option value="km">Kilometerstand ↑</option></select></div>
 <div id="notice" role="status"></div><div id="results"></div><button id="next">Mehr anzeigen</button>
-<footer>Ausstattung laut VW-Inseraten vom 30.12.2026. Fehlende Angaben lassen keinen sicheren Rückschluss auf die Ausstattung zu. Favoriten bleiben in diesem Browser gespeichert, bis du sie entfernst oder die Websitedaten löschst. Unabhängige Auswertung der VW-Fahrzeugsuche vom 29.12.2026. Pro Fahrzeug ist das voreingestellte Beispiel erfasst. Eine Rate fehlt und steht bei Ratensortierung am Ende. Die Gesamtsumme umfasst die Anzahlung und bei Finanzierung auch die Schlussrate. Beim Leasing bleibt das Fahrzeug im Eigentum des Leasinggebers. Preise und Verfügbarkeit bitte im jeweiligen VW-Inserat prüfen.</footer></main>
-<script src="angebote.js"></script><script src="ausstattung.js"></script><script src="vergleich.js?v=3"></script></html>
+<footer>Ausstattung laut VW-Inseraten vom 30.12.2026. Fehlende Angaben lassen keinen sicheren Rückschluss auf die Ausstattung zu. Favoriten bleiben in diesem Browser gespeichert, bis du sie entfernst oder die Websitedaten löschst. VW-Fahrzeugsuche vom 29.12.2026 für Gebrauchtwagen und vom 30.12.2026 für Neuwagen. Pro Fahrzeug ist das voreingestellte Beispiel erfasst. Angebote ohne Rate stehen bei Ratensortierung am Ende. Die Gesamtsumme umfasst die Anzahlung und bei Finanzierung auch die Schlussrate. Beim Leasing bleibt das Fahrzeug im Eigentum des Leasinggebers. Preise und Verfügbarkeit bitte im jeweiligen VW-Inserat prüfen.</footer></main>
+<script src="angebote.js?v=4"></script><script src="ausstattung.js?v=4"></script><script src="vergleich.js?v=4"></script></html>

@@ -97,12 +97,12 @@ function card(x){
  const label=credit?'Finanzierung':x.Art==='Lease'?'Leasing':'Rate fehlt'
  const item=(k,v)=>'<div><small>'+k+'</small>'+v+'</div>'
  return `<article><button type="button" class="heart" data-id="${carId(x)}" aria-label="Favorit für ${esc(x.Modell)} in ${esc(x.Ort)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7-1 12 6 17-1 26 5 21 12Z"/></svg></button><details><summary>
- <div><b>${esc(x.Modell)}</b><small>${esc(x.Ort)}</small></div>
+ <div><b>${esc(x.Modell)}</b><small>${esc(x.Ort)}</small><span class="kind${x.Neu?' new':''}">${x.Neu?'Neuwagen':'Gebraucht · EZ '+x.EZ.split('-').reverse().join('/')}</span></div>
  <div><small>${label} / Monat</small><strong class="rate">${eur(x.Rate)}</strong></div>
  ${item(credit?'Anzahlung':'Sonderzahlung',eur(x.Anzahlung))}
- ${credit?item('Schlussrate',eur(x.Schlussrate)):item('Gesamt',eur(x.Gesamt))}
+ ${credit?item('Schlussrate',eur(x.Schlussrate)):item('Gesamt',x.Art==='Lease'&&Math.abs(+x.Anzahlung+x.Ratenzahl*x.Rate-x.Gesamt)>1?'Bei VW prüfen':eur(x.Gesamt))}
  <div class="term"><small>${x.Monate?x.Monate+' Monate':'Laufzeit offen'}</small>${num(x.kmJahr)} km/Jahr</div></summary>
- <section class="more">${item('Händler',esc(x.Händler))}${item('Erstzulassung',x.EZ.split('-').reverse().join('/'))}${item('Kilometerstand',num(x.km)+' km')}${item('Akku',num(x.kWh)+' kWh')}
+ <section class="more">${item('Händler',esc(x.Händler))}${item('Erstzulassung',x.Neu?'Neuwagen':x.EZ.split('-').reverse().join('/'))}${item('Kilometerstand',x.km==null?'–':num(x.km)+' km')}${item('Akku',x.kWh==null?'–':num(x.kWh)+' kWh')}
  ${item('Kaufpreis',eur(x.Kaufpreis))}${item('Anzahl der Raten',num(x.Ratenzahl))}${credit?item('Effektiver Jahreszins',num(x.Effektivzins)+' %')+item('Gesamt inkl. Anzahlung',eur(x.Gesamt)):''}
  <a href="${x.URL}" target="_blank" rel="noopener noreferrer">VW-Inserat öffnen ↗</a><div class="equip" data-id="${carId(x)}"></div></section></details></article>`
 }
@@ -118,7 +118,8 @@ function render(){
  const ok=(id,v)=>$(id).value===''||(v!=null&&+v<=+$(id).value)
  active=splitFeatures().map(normalize).filter(Boolean)
  for(const btn of $('quick').children)btn.setAttribute('aria-pressed',active.includes(normalize(btn.textContent)))
- rows=angebote.filter(x=>active.every(t=>index.get(carId(x)).includes(t))&&(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q))
+ const condition=$('filters').elements.condition.value
+ rows=angebote.filter(x=>(condition==='all'||x.Neu===(condition==='new'))&&active.every(t=>index.get(carId(x)).includes(t))&&(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q))
  rows.sort((a,b)=>a[k]==null||b[k]==null?Number(a[k]==null)-Number(b[k]==null):(a[k]-b[k])*(s.startsWith('-')?-1:1))
  $('count').textContent=rows.length+(rows.length===1?' Angebot':' Angebote')
  $('results').textContent=rows.length?'':$('saved').checked&&$('total').textContent==='(0)'?'Noch keine Favoriten. Deaktiviere „Nur Favoriten“ und tippe bei einem Fahrzeug auf das Herz.':'Keine passenden Angebote. Erhöhe die Preisgrenze oder setze die Filter zurück.'
