@@ -1,3 +1,8 @@
+for(const x of angebote){
+ if(x.Neu||x.Rate!=null)continue
+ const loan=adac(x.Kaufpreis,60,Math.max(0,x.Kaufpreis-50000))
+ if(loan)Object.assign(x,{Art:'Credit',Beispiel:true,Rate:loan.rate,Anzahlung:loan.down,Schlussrate:loan.final,Monate:loan.months,Ratenzahl:loan.months-1,Effektivzins:loan.interest,Gesamt:loan.total})
+}
 const $=id=>document.getElementById(id)
 const money=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'})
 const eur=v=>v==null?'–':money.format(v)
@@ -94,14 +99,14 @@ $('results').addEventListener('click',event=>{
 })
 function card(x){
  const credit=x.Art==='Credit'
- const label=credit?'Finanzierung':x.Art==='Lease'?'Leasing':'Rate fehlt'
+ const label=x.Beispiel?'ADAC-Beispiel':credit?'Finanzierung':x.Art==='Lease'?'Leasing':'Rate fehlt'
  const item=(k,v)=>'<div><small>'+k+'</small>'+v+'</div>'
  return `<article><button type="button" class="heart" data-id="${carId(x)}" aria-label="Favorit für ${esc(x.Modell)} in ${esc(x.Ort)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7-1 12 6 17-1 26 5 21 12Z"/></svg></button><details><summary>
  <div><b>${esc(x.Modell)}</b><small>${esc(x.Ort)}</small><span class="kind${x.Neu?' new':''}">${x.Neu?'Neuwagen':'Gebraucht · EZ '+x.EZ.split('-').reverse().join('/')}</span></div>
  <div><small>${label} / Monat</small><strong class="rate">${eur(x.Rate)}</strong></div>
  ${item(credit?'Anzahlung':'Sonderzahlung',eur(x.Anzahlung))}
  ${credit?item('Schlussrate',eur(x.Schlussrate)):item('Gesamt',x.Art==='Lease'&&Math.abs(+x.Anzahlung+x.Ratenzahl*x.Rate-x.Gesamt)>1?'Bei VW prüfen':eur(x.Gesamt))}
- <div class="term"><small>${x.Monate?x.Monate+' Monate':'Laufzeit offen'}</small>${num(x.kmJahr)} km/Jahr</div></summary>
+ <div class="term"><small>${x.Monate?x.Monate+' Monate':'Laufzeit offen'}</small>${x.Beispiel?'ohne km-Vorgabe':num(x.kmJahr)+' km/Jahr'}</div></summary>
  <section class="more">${item('Händler',esc(x.Händler))}${item('Erstzulassung',x.Neu?'Neuwagen':x.EZ.split('-').reverse().join('/'))}${item('Kilometerstand',x.km==null?'–':num(x.km)+' km')}${item('Akku',x.kWh==null?'–':num(x.kWh)+' kWh')}
  ${item('Kaufpreis',eur(x.Kaufpreis))}${item('Anzahl der Raten',num(x.Ratenzahl))}${credit?item('Effektiver Jahreszins',num(x.Effektivzins)+' %')+item('Gesamt inkl. Anzahlung',eur(x.Gesamt)):''}
  <a href="${x.URL}" target="_blank" rel="noopener noreferrer">VW-Inserat öffnen ↗</a><div class="equip" data-id="${carId(x)}"></div></section></details></article>`

@@ -7,6 +7,9 @@
 <main><p id="msg" role="status"></p><div class="line"><h2 id="count"></h2><select id="sort" aria-label="Sortieren"><option value="">Meine Reihenfolge</option><option value="price">Kaufpreis ↑</option><option value="rate">Monatsrate ↑</option><option value="effective">Leasing inkl. Sonderzahlung ↑</option></select></div>
 <div id="list"></div>
 <small>Leasing pro Monat umfasst die Rate und die auf die Laufzeit verteilte Sonderzahlung. Beachte unterschiedliche Jahreskilometer und mögliche Zusatzkosten. Bei Finanzierung kommt die Schlussrate hinzu.</small>
+<details><summary>Wie wird die ADAC-Beispielrate berechnet?</summary>
+<p>Bei Gebrauchten ohne Rate rechne ich mit 59 Monatsraten und einer Schlussrate von 40 % des Kaufpreises im 60. Monat. Unter „Bearbeiten“ kannst du die Laufzeit und Anzahlung ändern. Bei mehr als 50.000 € Kaufpreis wird der übersteigende Betrag als Mindestanzahlung angesetzt.</p>
+<p>Rechenbeispiel nach dem <a href="https://www.adac.de/produkte/finanzdienstleistungen/autokredit/antrag/">ADAC-Rechner</a> vom 30.12.2026 mit 5,99 % effektiv für Elektro und Hybrid, sonst 6,49 %. Die Schlussanteile orientieren sich an der jeweiligen Laufzeit im Rechner. Rundungsabweichungen sind möglich. Konditionen und Kreditvergabe prüft die Bank.</p></details>
 <details open><summary>Zum Vergleich hinzufügen</summary>
 <small>Wähle aus deinen VW-Herzen, den EVium-Angeboten oder den Modellpreisen vom Dezember 2026. Nur selbst ausgewählte Fahrzeuge landen in deiner Liste.</small>
 <select id="pick" aria-label="Vergleichsangebot"></select><div class="line"><div id="preview"></div><button id="take">Übernehmen</button></div>
@@ -15,11 +18,13 @@
 <dialog id="editor"><form id="form"><h2 class="wide">Angebot speichern</h2>
 <label class="wide">Modell / Variante<input required name="name" maxlength="160"></label>
 <label class="wide">Inseratslink<input type="url" name="url" pattern="https://.+" placeholder="https://…"></label>
-<label>Vertragsart<select name="type"><option>Leasing</option><option>Finanzierung</option><option>Kauf</option></select></label>
+<label class="wide">Fahrzeugart für die Beispielrate<select name="condition"><option value="electric">Gebraucht · Elektro oder Hybrid</option><option value="other">Gebraucht · sonstiger Antrieb</option><option value="none">Neuwagen / keine Berechnung</option></select></label>
+<label>Vertragsart<select name="type"><option>Kauf</option><option>Leasing</option><option>Finanzierung</option></select></label>
 <label>Kaufpreis (€)<input type="number" min="0" step=".01" name="price"></label>
-<label>Monatsrate (€)<input type="number" min="0" step=".01" name="rate"></label><label>Einmalzahlung (€)<input type="number" min="0" step=".01" name="down"></label>
+<label class="wide">ADAC-Laufzeit bei fehlender Rate<select name="term"><option value="60">60 Monate · 40 % Schlussrate</option><option value="25">25 Monate · 65 %</option><option value="37">37 Monate · 60 %</option><option value="49">49 Monate · 50 %</option><option value="61">61 Monate · 40 %</option><option value="73">73 Monate · 40 %</option></select></label>
+<label>Inseratsrate (€)<input type="number" min="0" step=".01" name="rate"></label><label>Einmalzahlung (€)<input type="number" min="0" step=".01" name="down"></label>
 <label>Laufzeit (Monate)<input type="number" min="1" name="months"></label><label>km pro Jahr<input type="number" min="0" name="km"></label>
 <label>Schlussrate (€)<input type="number" min="0" step=".01" name="final"></label><label>Effektivzins (%)<input type="number" min="0" step=".01" name="interest"></label>
 <label class="wide">Ort, Ausstattung und Notizen<textarea name="note" rows="3"></textarea></label>
 <div class="line wide"><button type="button" id="cancel">Abbrechen</button><button class="primary">Speichern</button></div></form></dialog>
-<script src="angebote.js?v=5"></script><script src="modelle.js"></script><script src="favoriten.js"></script></html>
+<script src="angebote.js?v=5"></script><script src="modelle.js"></script><script src="adac.js"></script><script src="favoriten.js?v=2"></script></html>

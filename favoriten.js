@@ -23,7 +23,7 @@ function node(parent,tag,text){
 function picker(){
  const ids=new Set(read(hearts,[]))
  const vw=angebote.filter(x=>ids.has(x.URL.split('/').pop())).map(x=>({
- name:'VW '+x.Modell,url:x.URL,type:x.Art==='Credit'?'Finanzierung':x.Art==='Lease'?'Leasing':'Kauf',
+ condition:x.Neu?'none':'electric',name:'VW '+x.Modell,url:x.URL,type:x.Art==='Credit'?'Finanzierung':x.Art==='Lease'?'Leasing':'Kauf',
  price:x.Kaufpreis,rate:x.Rate,down:x.Anzahlung,months:x.Monate,km:x.kmJahr,final:x.Schlussrate,interest:x.Effektivzins,
  note:[x.Ort,x.Händler,x.EZ?'EZ '+x.EZ:'Neuwagen',x.km!=null?x.km+' km':'',x.Ratenzahl?x.Ratenzahl+' Raten':'',x.Gesamt?'Gesamt '+eur(x.Gesamt):''].filter(Boolean).join(' · ')
  }))
@@ -41,13 +41,23 @@ function preview(){
  $('preview').textContent=x?[x.note,x.rate?x.type+' · '+eur(x.rate)+'/Monat · '+eur(x.down)+' vorab · '+x.months+' Monate · '+x.km+' km/Jahr':''].filter(Boolean).join(' · '):'Alle Angebote übernommen.'
  $('take').disabled=!x
 }
+function condition(x){
+ if(x.condition)return x.condition
+ if(x.url?.includes('evium.de/')||x.note?.includes('EZ '))return 'electric'
+ return 'none'
+}
+function estimate(x){
+ if(x.rate!=null||!x.price||condition(x)==='none')return
+ return adac(x.price,Number(x.term||60),Number(x.down??Math.max(0,x.price-50000)),condition(x)==='electric')
+}
 function render(){
  $('list').replaceChildren()
  $('count').textContent=state.cars.length===1?'1 Favorit':state.cars.length+' Favoriten'
- const sort=$('sort').value,value=x=>Number((sort==='effective'?effective(x):x[sort])??Infinity)
+ const sort=$('sort').value,value=x=>Number((sort==='effective'?effective(x):sort==='rate'?(x.rate??estimate(x)?.rate):x[sort])??Infinity)
  for(const x of [...state.cars].sort((a,b)=>sort?value(a)-value(b):0)){
   const a=node($('list'),'article',''),info=node(a,'div','')
-  node(info,'small',x.type)
+  const loan=estimate(x)
+  node(info,'small',loan?'ADAC · Beispiel mit Schlussrate':x.type)
   node(info,'h2',x.name)
   node(info,'p',x.note||'')
   const actions=node(info,'div','');actions.className='line'
@@ -58,7 +68,17 @@ function render(){
   const nums=node(a,'div','');nums.className='numbers'
   function cell(label,text){const div=node(nums,'div','');node(div,'small',label);node(div,'strong',text)}
   cell('Kaufpreis',eur(x.price))
-  if(x.type!=='Kauf'){
+  if(loan){
+   cell('ADAC / Monat',eur(loan.rate))
+   cell('Anzahlung',eur(loan.down))
+   cell('Laufzeit',loan.months+' Monate')
+   cell('Schlussrate',eur(loan.final))
+   cell('Effektivzins',loan.interest.toLocaleString('de-DE')+' %')
+   cell('Gesamt inkl. Anzahlung',eur(loan.total))
+   cell('Monatsraten',loan.months-1)
+  }else if(x.rate==null&&condition(x)!=='none'&&x.price){
+   node(info,'p','ADAC-Beispiel nicht berechenbar. Kreditbetrag 2.500 bis 50.000 €, größer als die Schlussrate. Anzahlung prüfen.')
+  }else if(x.type!=='Kauf'||x.rate!=null){
    cell('Rate / Monat',eur(x.rate))
    cell(x.type==='Leasing'?'Sonderzahlung':'Anzahlung',eur(x.down))
    cell('Laufzeit',x.months?x.months+' Monate':'–')
@@ -77,6 +97,7 @@ function render(){
 function edit(i){
  editing=i
  const f=$('form');f.reset()
+ if(i>=0)f.elements.condition.value=condition(state.cars[i])
  for(const [k,v] of Object.entries(state.cars[i]||{}))if(f.elements.namedItem(k))f.elements.namedItem(k).value=v??''
  $('editor').showModal()
 }
