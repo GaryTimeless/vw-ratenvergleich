@@ -57,6 +57,42 @@ const katalog=[
   "note": "Autohaus Ostermaier · Mühldorf · EZ 16.02.2026 · 15.470 km · 86 kWh · Wärmepumpe, AHK, Area View, Head-up-Display, Matrix-LED und Panoramadach. 35 Raten plus Schlussrate. Gesamt inkl. Anzahlung 52.622,27 €. VW 30.12.2026"
  },
  {
+  "name": "Leapmotor C10 Design ProMax AWD",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=60441627927360",
+  "type": "Finanzierung",
+  "price": 39980,
+  "rate": 373,
+  "down": 7996,
+  "months": 60,
+  "final": 17991,
+  "interest": 6.49,
+  "note": "Tettnang · EZ 11/2026 · 25 km · 440 kW · 81,9 kWh · 437 km WLTP · Navi, Sitzheizung und Panoramadach. Openbank · Gesamt inkl. Anzahlung 47.959,74 €. mobile.de · 30.12.2026"
+ },
+ {
+  "name": "BYD Seal Comfort RWD",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=60233055009888",
+  "type": "Finanzierung",
+  "price": 34990,
+  "rate": 257,
+  "down": 6998,
+  "months": 60,
+  "final": 20994,
+  "interest": 6.99,
+  "note": "Autohaus Egetemeyer · Unterschneidheim · Vorführwagen · EZ 06/2026 · 3.000 km · 170 kW · 62 kWh · 460 km WLTP. Bank Deutsches Kraftfahrzeuggewerbe · Gesamt inkl. Anzahlung 43.374,20 €. mobile.de · 30.12.2026"
+ },
+ {
+  "name": "Škoda Elroq 85 Selection",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=58639811297568",
+  "type": "Finanzierung",
+  "price": 36694.99,
+  "rate": 390,
+  "down": 7338,
+  "months": 60,
+  "final": 12109.02,
+  "interest": 5.55,
+  "note": "Automobile Voit · Weiden i. d. OPf. · 0 km · EZ offen · frei konfigurierbar laut Händler · 210 kW · 77 kWh · 576 km WLTP. Openbank über CHECK24 · Gesamt inkl. Anzahlung 42.400,32 €. mobile.de · 30.12.2026"
+ },
+ {
   "name": "Audi A6 e-tron Avant S line",
   "url": "https://www.evium.de/carmarket/details/6c3fcb38-9a45-430d-b92f-c83e75caa175",
   "price": 54155,

@@ -29,7 +29,7 @@ function picker(){
  }))
  choices=[]
  $('pick').replaceChildren()
- for(const [label,cars] of [['VW-Herzen in diesem Browser',vw],['EVium',katalog.filter(x=>x.url.includes('www.evium.de/'))],['VW-Inserate',katalog.filter(x=>x.url.includes('/__app/search/car/')&&!vw.some(v=>v.url===x.url))],['Modellpreise',katalog.filter(x=>!x.url.includes('www.evium.de/')&&!x.url.includes('/__app/search/car/'))]]){
+ for(const [label,cars] of [['VW-Herzen in diesem Browser',vw],['EVium',katalog.filter(x=>x.url.includes('www.evium.de/'))],['VW-Inserate',katalog.filter(x=>x.url.includes('/__app/search/car/')&&!vw.some(v=>v.url===x.url))],['mobile.de',katalog.filter(x=>x.url.includes('m.mobile.de/'))],['Modellpreise',katalog.filter(x=>!x.url.includes('m.mobile.de/')&&!x.url.includes('www.evium.de/')&&!x.url.includes('/__app/search/car/'))]]){
   const g=document.createElement('optgroup');g.label=label
   for(const x of cars)if(!state.cars.some(y=>y.url===x.url))g.append(new Option(x.name+' · '+eur(x.price)+(x.rate?' · '+eur(x.rate)+'/Monat':''),choices.push(x)-1))
   if(g.children.length)$('pick').append(g)
@@ -38,7 +38,7 @@ function picker(){
 }
 function preview(){
  const x=choices[$('pick').value]
- $('preview').textContent=x?[x.note,x.rate?x.type+' · '+eur(x.rate)+'/Monat · '+eur(x.down)+' vorab · '+x.months+' Monate · '+x.km+' km/Jahr':''].filter(Boolean).join(' · '):'Alle Angebote übernommen.'
+ $('preview').textContent=x?[x.note,x.rate?x.type+' · '+eur(x.rate)+'/Monat · '+eur(x.down)+' vorab · '+x.months+' Monate · '+(x.km?x.km+' km/Jahr':'km/Jahr offen'):''].filter(Boolean).join(' · '):'Alle Angebote übernommen.'
  $('take').disabled=!x
 }
 function condition(x){
@@ -140,7 +140,7 @@ $('load').onchange=async e=>{
 window.addEventListener('storage',e=>{if(e.key===key){state=read(key,state);render()}if(e.key===hearts)picker()})
 function start(){
  if(location.hash==='#evium'){
-  for(const x of katalog.slice(0,5))if(!state.seen.includes(x.url)){insert(x);state.seen.push(x.url)}
+  for(const x of katalog.slice(0,8))if(!state.seen.includes(x.url)){insert(x);state.seen.push(x.url)}
   commit()
  }else render()
 }
