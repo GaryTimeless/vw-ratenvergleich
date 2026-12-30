@@ -93,6 +93,66 @@ const katalog=[
   "note": "Automobile Voit · Weiden i. d. OPf. · 0 km · EZ offen · frei konfigurierbar laut Händler · 210 kW · 77 kWh · 576 km WLTP. Openbank über CHECK24 · Gesamt inkl. Anzahlung 42.400,32 €. mobile.de · 30.12.2026"
  },
  {
+  "name": "Škoda Elroq RS Lounge",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=60265725502560",
+  "type": "Finanzierung",
+  "price": 37990,
+  "rate": 310,
+  "down": 7598,
+  "months": 60,
+  "final": 20894.5,
+  "interest": 6.99,
+  "note": "Windsbach · EZ 10/2025 · 94.000 km · 250 kW · 84 kWh · 524 km WLTP · Allrad, AHK, Head-up-Display, Wärmepumpe, 360°-Kamera. Bank11 · Gesamt inkl. Anzahlung 46.746,00 €. Alternative vor EZ 2026 · mobile.de · 30.12.2026"
+ },
+ {
+  "name": "Smart #5 Pro+",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=52310294660832",
+  "type": "Finanzierung",
+  "price": 37919,
+  "rate": 403,
+  "down": 7583,
+  "months": 60,
+  "final": 12513.27,
+  "interest": 5.55,
+  "note": "Fürth · EZ 09/2025 · 24.208 km · 267 kW · Panoramaglasdach, Navi, 360°-Kamera, Sitzheizung. Openbank · Gesamt inkl. Anzahlung 43.815,81 €. Alternative vor EZ 2026 · mobile.de · 30.12.2026"
+ },
+ {
+  "name": "BMW i4 eDrive40",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=57941372846912",
+  "type": "Finanzierung",
+  "price": 25945,
+  "rate": 276,
+  "down": 5188,
+  "months": 60,
+  "final": 8561.52,
+  "interest": 5.55,
+  "note": "Teuge (Niederlande) · EZ 07/2023 · 183.155 km · 250 kW · SoH laut Inserat 95 % · Navi, Wärmepumpe, 360°-Kamera. Openbank rechnet mit 25.944,82 € · Gesamt inkl. Anzahlung 29.978,61 € ohne etwaige Importkosten. Alternative vor EZ 2026 · mobile.de · 30.12.2026"
+ },
+ {
+  "name": "Hyundai IONIQ 6 Techniq 4WD",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=57996900057376",
+  "type": "Finanzierung",
+  "price": 33999,
+  "rate": 335,
+  "down": 6799,
+  "months": 60,
+  "final": 15299.55,
+  "interest": 7.49,
+  "note": "Limburg-Linter · EZ 10/2025 · 29.000 km · 239 kW · 77 kWh · AHK, Head-up-Display, Panoramadach, Wärmepumpe, 360°-Kamera. Openbank · Gesamt inkl. Anzahlung 41.814,73 €. Alternative vor EZ 2026 · mobile.de · 30.12.2026"
+ },
+ {
+  "name": "Hyundai IONIQ 5 Techniq 4WD",
+  "url": "https://m.mobile.de/fahrzeuge/details.html?id=55866425370080",
+  "type": "Finanzierung",
+  "price": 37990,
+  "rate": 268,
+  "down": 7598,
+  "months": 60,
+  "final": 20894.5,
+  "interest": 4.99,
+  "note": "Wildau · EZ 08/2025 · 23.154 km · 239 kW · 360°-Kamera, Navi, Sitzheizung, schlüsselloser Zugang. Bank11 · Gesamt inkl. Anzahlung 44.281,65 €. Alternative vor EZ 2026 · mobile.de · 30.12.2026"
+ },
+ {
   "name": "Audi A6 e-tron Avant S line",
   "url": "https://www.evium.de/carmarket/details/6c3fcb38-9a45-430d-b92f-c83e75caa175",
   "price": 54155,

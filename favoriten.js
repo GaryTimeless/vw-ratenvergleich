@@ -140,7 +140,7 @@ $('load').onchange=async e=>{
 window.addEventListener('storage',e=>{if(e.key===key){state=read(key,state);render()}if(e.key===hearts)picker()})
 function start(){
  if(location.hash==='#evium'){
-  for(const x of katalog.slice(0,8))if(!state.seen.includes(x.url)){insert(x);state.seen.push(x.url)}
+  for(const x of katalog.slice(0,13))if(!state.seen.includes(x.url)){insert(x);state.seen.push(x.url)}
   commit()
  }else render()
 }
