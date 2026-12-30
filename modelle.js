@@ -44,6 +44,19 @@ const katalog=[
   "note": "Emil Frey Mainfranken · Würzburg · EZ 07/2026 · 6.263 km · Vorführwagen · Listenpreis 50.900 €. 47 Raten plus Schlussrate. Gesamt inkl. Anzahlung 48.797,46 €. EVium 30.12.2026"
  },
  {
+  "name": "VW ID.7 Pro S · Black Style",
+  "url": "https://www.volkswagen.de/de/modelle/verfuegbare-fahrzeuge-suche.html/__app/search/car/REVVNDgyNTk3ODg2LTQ3MTA0%3D.app",
+  "type": "Finanzierung",
+  "price": 49550,
+  "rate": 258.92,
+  "months": 36,
+  "down": 4955,
+  "km": 10000,
+  "final": 38605.07,
+  "interest": 2.49,
+  "note": "Autohaus Ostermaier · Mühldorf · EZ 16.02.2026 · 15.470 km · 86 kWh · Wärmepumpe, AHK, Area View, Head-up-Display, Matrix-LED und Panoramadach. 35 Raten plus Schlussrate. Gesamt inkl. Anzahlung 52.622,27 €. VW 30.12.2026"
+ },
+ {
   "name": "Audi A6 e-tron Avant S line",
   "url": "https://www.evium.de/carmarket/details/6c3fcb38-9a45-430d-b92f-c83e75caa175",
   "price": 54155,

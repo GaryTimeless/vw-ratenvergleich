@@ -29,7 +29,7 @@ function picker(){
  }))
  choices=[]
  $('pick').replaceChildren()
- for(const [label,cars] of [['VW-Herzen in diesem Browser',vw],['EVium',katalog.filter(x=>x.url.includes('www.evium.de/'))],['Modellpreise',katalog.filter(x=>!x.url.includes('www.evium.de/'))]]){
+ for(const [label,cars] of [['VW-Herzen in diesem Browser',vw],['EVium',katalog.filter(x=>x.url.includes('www.evium.de/'))],['VW-Inserate',katalog.filter(x=>x.url.includes('/__app/search/car/')&&!vw.some(v=>v.url===x.url))],['Modellpreise',katalog.filter(x=>!x.url.includes('www.evium.de/')&&!x.url.includes('/__app/search/car/'))]]){
   const g=document.createElement('optgroup');g.label=label
   for(const x of cars)if(!state.cars.some(y=>y.url===x.url))g.append(new Option(x.name+' · '+eur(x.price)+(x.rate?' · '+eur(x.rate)+'/Monat':''),choices.push(x)-1))
   if(g.children.length)$('pick').append(g)
@@ -140,7 +140,7 @@ $('load').onchange=async e=>{
 window.addEventListener('storage',e=>{if(e.key===key){state=read(key,state);render()}if(e.key===hearts)picker()})
 function start(){
  if(location.hash==='#evium'){
-  for(const x of katalog.slice(0,4))if(!state.seen.includes(x.url)){insert(x);state.seen.push(x.url)}
+  for(const x of katalog.slice(0,5))if(!state.seen.includes(x.url)){insert(x);state.seen.push(x.url)}
   commit()
  }else render()
 }
