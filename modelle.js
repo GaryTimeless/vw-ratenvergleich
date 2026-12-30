@@ -153,6 +153,19 @@ const katalog=[
   "note": "Wildau · EZ 08/2025 · 23.154 km · 239 kW · 360°-Kamera, Navi, Sitzheizung, schlüsselloser Zugang. Bank11 · Gesamt inkl. Anzahlung 44.281,65 €. Alternative vor EZ 2026 · mobile.de · 30.12.2026"
  },
  {
+  "name": "VW ID.7 Tourer Pro",
+  "url": "https://www.volkswagen.de/de/modelle/verfuegbare-fahrzeuge-suche.html/__app/search/car/REVVMjA1OTlURTAwMjU1N01B%3D.app",
+  "type": "Finanzierung",
+  "price": 43300,
+  "rate": 313.48,
+  "down": 4330,
+  "months": 36,
+  "km": 10000,
+  "final": 30567.69,
+  "interest": 2.49,
+  "note": "Bad Camberg · Autohaus Marnet · ca. 144 km Luftlinie ab Karlsruhe · EZ 11/2025 · 13.109 km · 77 kWh · Wärmepumpe, AHK, HUD, IQ.Light, Kamera, Sitzheizung · 35 Raten · Gesamt inkl. Anzahlung 45.869,49 € · VW 30.12.2026"
+ },
+ {
   "name": "Audi A6 e-tron Avant S line",
   "url": "https://www.evium.de/carmarket/details/6c3fcb38-9a45-430d-b92f-c83e75caa175",
   "price": 54155,

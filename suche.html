@@ -11,19 +11,23 @@
 <p>Lege die Datei als Autosuche.json in Downloads ab und starte „Autos suchen.command“ auf dem Mac. Danach öffnet sich der lokale Bericht. Hier kannst du Treffer.json laden. Die Daten bleiben in diesem Browser.</p></details>
 <div class="row"><label class="file">Treffer.json öffnen<input type="file" id="load" accept=".json" style="display:none"></label><small id="source"></small></div>
 <p id="status" role="status"></p>
+<details id="ins"><summary>Versicherung · CHECK24</summary><p id="profile"></p>
+<label>Lokale Tarife.json laden<input id="rates" type="file" accept=".json"></label>
+<small>Modellwerte dienen zur Orientierung. EZ, Neuwert, Nutzung und Leistungen können abweichen. Monatswert = Jahresbeitrag ÷ 12. Summen enthalten weder Anzahlung noch Schlussrate. Eigene Einträge bleiben im aktuellen Browser.</small></details>
 <section><div class="grid" id="filters">
 <label>Modell / Variante<input id="model" placeholder="i4, Elroq"></label><label>EZ ab<input id="year" type="number" placeholder="2023"></label><label>km bis<input id="km" type="number" placeholder="80000"></label><label>Preis bis €<input id="price" type="number" placeholder="40000"></label><label>Vergleich bis €/Monat<input id="cap" type="number" placeholder="400"></label><label>Ausstattung · alle<input id="extras" placeholder="HUD, AHK"></label>
 </div><hr style="border:0;border-top:1px solid #dde6ed;margin:18px 0">
 <div class="grid" id="terms"><label>Anzahlung €<input id="down" type="number" min="0" value="5000"></label><label>Laufzeit in Monaten<input id="months" type="number" min="2" max="120" value="60"></label><label>Schlussrate % vom Preis<input id="balloon" type="number" min="0" max="99" value="40"></label><label>Effektivzins % p. a.<input id="interest" type="number" min="0" step=".01" value="5.99"></label></div>
 <small id="formula"></small><small>Rechenbeispiel mit frei wählbarem Zins. Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
-<div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="calc">Vergleichsrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
+<div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">Vergleich + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">Vergleichsrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
 <div id="list"></div></main>
-<script src="modelle.js?v=5"></script>
+<script src="versicherung.js?v=1"></script><script src="modelle.js?v=5"></script>
 <script>
 const embedded=/*DATEN*/null
 const $=id=>document.getElementById(id),eu=n=>n==null?'offen':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),local=location.protocol==='file:'
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
 const seed=()=>({date:'Gespeicherte mobile.de-Favoriten · 30.12.2026',cars:katalog.slice(0,13).filter(x=>x.url.includes('mobile.de/')).map(x=>({...x,features:x.note,city:x.note.split(' · ')[0],ez:x.note.match(/EZ (\d\d\/\d{4})/)?.[1],mileage:Number(x.note.match(/([\d.]+) km ·/)?.[1]?.replaceAll('.',''))||null}))})
+let tariffs=/*TARIFE*/null,quotes=read('kfz:quotes',{})
 let data=embedded||read('autosuche:v1',null)||seed()
 const fav='autoauswahl:v1'
 function download(name,obj){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -41,7 +45,16 @@ $('load').onchange=async e=>{
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').replaceAll('headupdisplay','hud').replaceAll('anhangerkupplung','ahk')
 const words=id=>$(id).value.split(',').map(norm).filter(Boolean)
+$('rates').onchange=async e=>{
+ try{
+  const obj=JSON.parse(await e.target.files[0].text())
+  if(!Array.isArray(obj.variants)||!obj.variants.every(x=>typeof x.model==='string'&&typeof x.key==='string'&&/^https:\/\/www\.(adac|dieversicherer)\.de\//.test(x.source)&&(!x.year||Number.isFinite(x.year))))throw Error()
+  tariffs=obj;render()
+ }catch{alert('Bitte die lokale Tarife.json auswählen.')}
+}
+if(!tariffs)$('sort').value='calc'
 function render(){
+ $('profile').textContent=tariffs?tariffs.date+' · '+tariffs.profile:'Ohne Tarifdatei kannst du pro Inserat einen Jahresbeitrag eintragen.' 
  const n=id=>Number($(id).value),d=n('down'),b=n('balloon'),m=n('months'),i=Math.expm1(Math.log1p(n('interest')/100)/12)
  const valid=[...document.querySelectorAll('#terms input')].every(x=>x.value!==''&&x.validity.valid)
  $('formula').textContent=valid?(b?m-1+' Monatsraten und Schlussrate im letzten Monat':m+' Monatsraten ohne Schlussrate'):'Bitte die Konditionen prüfen.'
@@ -53,7 +66,7 @@ function render(){
  const rows=data.cars.map(x=>{
   const final=Math.round(x.price*b)/100,credit=x.price-d,k=b?m-1:m
   const calc=valid&&credit>final?(i?(credit-final/(1+i)**m)*i/(1-(1+i)**-k):(credit-final)/k):null
-  return {...x,calc,balloon:final,delta:x.previous==null?null:x.price-x.previous}
+  return {...x,...insured(x,calc),calc,balloon:final,delta:x.previous==null?null:x.price-x.previous}
  }).filter(x=>(!fields.length||fields.some(w=>norm(x.name).includes(w)))&&features.every(w=>norm([x.name,x.features,x.equipment].join(' ')).includes(w))&&(!n('year')||Number(x.ez?.slice(-4))>=n('year'))&&(!n('km')||x.mileage!=null&&x.mileage<=n('km'))&&(!n('price')||x.price<=n('price'))&&(!n('cap')||x.calc!=null&&x.calc<=n('cap')))
  const key=$('sort').value;rows.sort((a,b)=>(a[key]??Infinity)-(b[key]??Infinity))
  $('count').textContent=rows.length+' von '+data.cars.length+' Angeboten'
@@ -62,10 +75,11 @@ function render(){
   const note=x.note||[x.city,x.ez&&'EZ '+x.ez,x.mileage!=null&&x.mileage.toLocaleString('de-DE')+' km',x.features].filter(Boolean).join(' · ')
   add(card,'p',note)
   const grid=add(card,'div','');grid.className='grid'
-  for(const [label,value] of [['Vergleich / Monat',x.calc],['Schlussrate Vergleich',x.balloon],['Inserat ab / Monat',x.rate],['Kaufpreis',x.price],['Änderung',x.delta]]){
+  for(const [label,value] of [['Vergleich + Vers.',x.total],['Inserat + Vers.',x.listed],['Versicherung / Monat',x.monthly],['Vergleich / Monat',x.calc],['Schlussrate Vergleich',x.balloon],['Inserat ab / Monat',x.rate],['Kaufpreis',x.price],['Änderung',x.delta]]){
    const cell=add(grid,'div','');add(cell,'small',label);add(cell,'strong',eu(value))
   }
   add(card,'small','Inserat · '+eu(x.down)+' Anzahlung · '+(x.months??'–')+' Monate · '+eu(x.final)+' Schlussrate · '+(x.interest??'–')+' % eff.')
+  insuranceCard(card,x)
   if(x.hint)add(card,'small',x.hint)
   if(x.equipment){const det=add(card,'details','');add(det,'summary','Ausstattung');add(det,'p',x.equipment)}
   const exists=saved.cars.some(y=>y.url===x.url)
