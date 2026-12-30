@@ -119,15 +119,26 @@ function render(){
  active=splitFeatures().map(normalize).filter(Boolean)
  for(const btn of $('quick').children)btn.setAttribute('aria-pressed',active.includes(normalize(btn.textContent)))
  const condition=$('filters').elements.condition.value
- rows=angebote.filter(x=>(condition==='all'||x.Neu===(condition==='new'))&&active.every(t=>index.get(carId(x)).includes(t))&&(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q))
+ rows=angebote.filter(x=>(condition==='all'||x.Neu===(condition==='new'))&&active.every(t=>index.get(carId(x)).includes(t))&&(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['3','4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q))
  rows.sort((a,b)=>a[k]==null||b[k]==null?Number(a[k]==null)-Number(b[k]==null):(a[k]-b[k])*(s.startsWith('-')?-1:1))
  $('count').textContent=rows.length+(rows.length===1?' Angebot':' Angebote')
  $('results').textContent=rows.length?'':$('saved').checked&&$('total').textContent==='(0)'?'Noch keine Favoriten. Deaktiviere „Nur Favoriten“ und tippe bei einem Fahrzeug auf das Herz.':'Keine passenden Angebote. Erhöhe die Preisgrenze oder setze die Filter zurück.'
  shown=0
  more()
 }
+if(location.hash==='#neo')$('model').value='3'
+window.addEventListener('hashchange',()=>{
+ $('model').value=location.hash==='#neo'?'3':''
+ render()
+})
+$('model').addEventListener('change',()=>{
+ if(location.hash==='#neo'||$('model').value==='3')history.replaceState(null,'',location.pathname+location.search+($('model').value==='3'?'#neo':''))
+})
 $('filters').onsubmit=e=>e.preventDefault()
 document.addEventListener('input',render)
-$('filters').onreset=()=>setTimeout(render,0)
+$('filters').onreset=()=>{
+ if(location.hash==='#neo')history.replaceState(null,'',location.pathname+location.search)
+ setTimeout(render,0)
+}
 $('next').onclick=more
 render()
