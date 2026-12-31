@@ -31,6 +31,33 @@ article{position:relative}summary>div:first-child{padding-left:42px}
 .kind{font-size:13px;font-weight:600;color:#52657c}
 .kind.new{color:#006c68}
 @media(max-width:520px){.condition{width:100%}.condition label{flex:auto;text-align:center;font-size:13px}.condition span{padding:10px 4px}}
+
+#compare{background:#102b51;color:white;padding:10px 15px;border-radius:9px}
+#cmp{width:min(1350px,98vw);max-width:98vw;height:94dvh;max-height:96dvh;padding:14px;border:0;border-radius:16px;color:#12294a;background:#f6fafc}
+#cmp[open]{display:flex;flex-direction:column;gap:10px}
+#cmp::backdrop{background:#061a36ad}
+#cmp .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#cmp h2{margin:0 auto 0 0;font-size:20px}
+#cmp button,#cmp select,#cmp input[type=search]{border:1px solid #bfccd6;background:white;color:#123256;border-radius:8px;padding:8px;width:auto;max-width:100%;margin:0;height:auto;font-size:15px}
+#cmp input[type=search]{min-width:0;flex:1 1 155px}
+#cmp label{display:flex;align-items:center;gap:6px}
+#cmp small{display:block;color:#466078;font-size:13px}
+#cmpPick{overflow:auto;max-height:24vh;flex:none}
+#cmpPick label{padding:7px;background:white;border-bottom:1px solid #dde7ed}
+#cmpPick input{flex:none}
+#matrix{overflow:auto;overscroll-behavior:contain;border-radius:10px}
+#matrix table{border-spacing:0;min-width:100%;font-size:14px;background:white}
+#matrix td,#matrix th{padding:10px;border-bottom:1px solid #dce5eb;border-right:1px solid #dce5eb;min-width:165px;text-align:center;overflow-wrap:anywhere}
+#matrix th:first-child{position:sticky;left:0;text-align:left;background:#eef4f7;min-width:230px;max-width:350px}
+#matrix thead th{position:sticky;top:0;background:#102b51;color:white;z-index:2}
+#matrix thead th:first-child{z-index:3;background:#102b51}
+#matrix a{color:white;text-decoration:underline}
+#matrix thead small{color:#cde4f1}
+#matrix .yes{background:#e2f6ef;color:#006350;font-weight:650}
+#matrix .only{background:#a5edd9;color:#064739}
+#matrix .missing{color:#687c8e}
+#matrix tr:hover td{box-shadow:inset 0 -2px #44b6ab}
+@media(max-width:600px){#cmp{padding:9px;gap:6px}#matrix td,#matrix th{min-width:28vw;font-size:12px;padding:7px 4px}#matrix th:first-child{min-width:34vw;max-width:34vw}#matrix small{font-size:11px}#cmp h2{font-size:17px}#cmp button,#cmp select{font-size:13px}}
 </style>
 <header><div class="wrap"><div><small>Volkswagen ID.3 Neo, ID.4 &amp; ID.7</small><h1>Ratenvergleich</h1><p>Neuwagen und Gebrauchtwagen ab EZ 2026 · zusätzlich Bad Camberg (EZ 11/2025)</p></div>
 <svg viewBox="0 0 370 100" fill="none" stroke="#90e5df" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 76Q7 60 17 51L25 29 18 24Q96 7 164 15Q197 17 243 41Q325 46 348 59L357 78 318 81A28 28 0 0 0 262 80H100A28 28 0 0 0 44 80Z M52 31Q92 20 123 22L126 42 65 40Z M135 22Q182 20 224 42H139Z M118 70H249 M307 54L342 59 M14 52L44 50"/><g stroke="white"><circle cx="72" cy="76" r="21"/><circle cx="290" cy="76" r="21"/><circle cx="72" cy="76" r="10"/><circle cx="290" cy="76" r="10"/></g></svg></div></header>
@@ -46,8 +73,15 @@ article{position:relative}summary>div:first-child{padding-left:42px}
 <label>Ort, PLZ oder Händler<input id="city" type="search" placeholder="z. B. Karlsruhe"></label><label>Außenfarbe<input id="paint" type="search" placeholder="z. B. Blau"></label></form><div class="line"><label>Umkreis um Karlsruhe <select id="radius" form="filters"><option value="">Deutschlandweit</option><option value="25">bis 25 km</option><option value="50">bis 50 km</option><option value="75">bis 75 km</option><option value="100">bis 100 km</option><option value="150">bis 150 km</option><option value="200">bis 200 km</option><option value="250">bis 250 km</option><option value="300">bis 300 km</option><option value="400">bis 400 km</option><option value="500">bis 500 km</option><option value="600">bis 600 km</option><option value="700">bis 700 km</option></select></label><small id="distanceNote"></small></div>
 <div class="search"><label>Ausstattung<input type="search" form="filters" id="features" placeholder="Mehrere Begriffe mit Komma trennen"></label>
 <span id="quick"></span></div>
-<div class="line"><label><input id="region" type="checkbox" form="filters">ID.7 ab 80 kWh · Heckantrieb · 500 km um Karlsruhe</label><label><input id="saved" type="checkbox" form="filters">Nur Favoriten <span id="total"></span></label><button form="filters" type="reset">Zurücksetzen</button></div>
+<div class="line"><label><input id="region" type="checkbox" form="filters">ID.7 ab 80 kWh · Heckantrieb · 500 km um Karlsruhe</label><label><input id="saved" type="checkbox" form="filters">Nur Favoriten <span id="total"></span></label><button id="compare" type="button">Favoriten vergleichen</button><button form="filters" type="reset">Zurücksetzen</button></div>
 <div class="bar"><strong id="count" aria-live="polite"></strong><select id="sort" aria-label="Sortierung"><option value="Distanz">Nächste zuerst · Karlsruhe</option><option value="Rate">Rate ↑ günstigste zuerst</option><option value="-Rate">Rate ↓ höchste zuerst</option><option value="Anzahlung">Einmalzahlung ↑</option><option value="Schlussrate">Schlussrate ↑</option><option value="Kaufpreis">Kaufpreis ↑</option><option value="km">Kilometerstand ↑</option></select></div>
 <div id="notice" role="status"></div><div id="results"></div><button id="next">Mehr anzeigen</button>
 <footer>Entfernung als Luftlinie ab Karlsruhe bis zum ungefähren PLZ-Mittelpunkt. PLZ-Daten von <a href="https://download.geonames.org/export/zip/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Ausstattung laut VW-Inseraten vom 30.12.2026. Fehlende Angaben lassen keinen sicheren Rückschluss auf die Ausstattung zu. Favoriten bleiben in diesem Browser gespeichert, bis du sie entfernst oder die Websitedaten löschst. VW-Fahrzeugsuche vom 29.12.2026 für gebrauchte ID.4 und ID.7 und vom 30.12.2026 für alle Neuwagen und ID.3 Neo. Bei Gebrauchten ohne VW-Rate erscheint ein unverbindliches <a href="https://www.adac.de/produkte/finanzdienstleistungen/autokredit/sonderfinanzierung-e-auto/">ADAC-Beispiel</a> vom 30.12.2026 mit 5,99 % effektiv und 40 % Schlussrate. Angebote ohne Rate stehen bei Ratensortierung am Ende. Die Gesamtsumme umfasst die Anzahlung und bei Finanzierung auch die Schlussrate. Beim Leasing bleibt das Fahrzeug im Eigentum des Leasinggebers. Preise und Verfügbarkeit bitte im jeweiligen VW-Inserat prüfen.</footer></main>
-<script src="bilder.js?v=1"></script><script src="foto.js"></script><script src="angebote.js?v=6"></script><script src="ausstattung.js?v=6"></script><script src="adac.js"></script><script src="distanz.js"></script><script src="vergleich.js?v=8"></script></html>
+<script src="bilder.js?v=1"></script><script src="foto.js"></script><script src="angebote.js?v=6"></script><script src="ausstattung.js?v=6"></script><script src="adac.js"></script><script src="distanz.js"></script><script src="vergleich.js?v=8"></script><dialog id="cmp" aria-labelledby="cmpTitle">
+<div class="controls"><h2 id="cmpTitle">Favoriten vergleichen</h2><button id="cmpClose">Schließen</button></div>
+<div class="controls"><button id="choose" aria-expanded="false">Auswahl</button><select id="mode" aria-label="Merkmale anzeigen"><option value="diff">Nur Unterschiede</option><option value="only">Nur bei einem Auto</option><option value="all">Alle Merkmale</option><option value="same">Gemeinsamkeiten</option></select><input type="search" id="findFeature" aria-label="Ausstattung suchen" placeholder="z. B. AHK, HUD"></div>
+<div id="cmpPick" hidden></div>
+<div id="summaryCmp" role="status"></div>
+<small>✓ im Inserat genannt · – nicht aufgeführt · ? keine Ausstattungsliste. Abweichende Bezeichnungen können dasselbe Merkmal meinen.</small>
+<div id="matrix" tabindex="0"></div></dialog>
+<script src="direkt.js"></script></html>
