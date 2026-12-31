@@ -93,7 +93,7 @@ const zuordnung={
  ],
  "Multifunktionslenkrad; freischaltbare Sonderausstattung: Beheizbarkeit": [
   "Multifunktionslenkrad",
-  "Heizung nur vorbereitet"
+  "Heizung freischaltbar"
  ],
  "Schlüsselloses Startsystem \"Keyless Start\" ohne SAFE-Verriegelung": [
   "Schlüsselloser Start",
@@ -177,7 +177,7 @@ const zuordnung={
  ],
  "Spurhalteassistent \"Lane Assist\"; freischaltbare Sonderausstatung: Fahrassistent \"Travel Assist\"": [
   "Spurhalteassistent",
-  "Travel Assist nur vorbereitet"
+  "Travel Assist freischaltbar"
  ],
  "Parkassistent": [
   "Parkassistent",
@@ -192,12 +192,12 @@ const zuordnung={
   "Park Assist Plus inkl. Einparkhilfe"
  ],
  "Einparkhilfe; vorbereitet für spätere Freischaltung: Parkassistent \"Park Assist Pro\"": [
-  "Einparkhilfe mit Vorbereitung für Park Assist Pro",
-  ""
+  "Einparkhilfe mit Park Assist Pro als Option",
+  "Nur vorbereitet"
  ],
  "Einparkhilfe; freischaltbare Sonderausstattung: Parkassistent \"Park Assist Pro\"": [
-  "Einparkhilfe mit Vorbereitung für Park Assist Pro",
-  ""
+  "Einparkhilfe mit Park Assist Pro als Option",
+  "Freischaltbar"
  ],
  "Navigationssystem": [
   "Navigationssystem",
@@ -381,7 +381,7 @@ const zuordnung={
  ],
  "Telefonschnittstelle \"Comfort\"; freischaltbare Sonderausstattung: induktive Ladefunktion": [
   "Telefonschnittstelle",
-  "Comfort, kabelloses Laden nur vorbereitet"
+  "Comfort, kabelloses Laden freischaltbar"
  ],
  "Sitzmittelbahnen der Vordersitze und deräußeren Rücksitzplätze in Stoff": [
   "Sitzmittelbahnen vorne und hinten außen in Stoff",
