@@ -15,11 +15,11 @@
 <label>Lokale Tarife.json laden<input id="rates" type="file" accept=".json"></label>
 <small>Modellwerte dienen zur Orientierung. EZ, Neuwert, Nutzung und Leistungen können abweichen. Monatswert = Jahresbeitrag ÷ 12. Summen enthalten weder Anzahlung noch Schlussrate. Eigene Einträge bleiben im aktuellen Browser.</small></details>
 <section><div class="grid" id="filters">
-<label>Modell / Variante<input id="model" placeholder="i4, Elroq"></label><label>EZ ab<input id="year" type="number" placeholder="2023"></label><label>km bis<input id="km" type="number" placeholder="80000"></label><label>Preis bis €<input id="price" type="number" placeholder="40000"></label><label>Vergleich bis €/Monat<input id="cap" type="number" placeholder="400"></label><label>Ausstattung · alle<input id="extras" placeholder="HUD, AHK"></label>
+<label>Modell / Variante<input id="model" placeholder="i4, Elroq"></label><label>EZ ab<input id="year" type="number" placeholder="2023"></label><label>km bis<input id="km" type="number" placeholder="80000"></label><label>Preis bis €<input id="price" type="number" placeholder="40000"></label><label>ADAC-Kredit bis €/Monat<input id="cap" type="number" placeholder="400"></label><label>Ausstattung · alle<input id="extras" placeholder="HUD, AHK"></label>
 </div><hr style="border:0;border-top:1px solid #dde6ed;margin:18px 0">
 <div class="grid" id="terms"><label>Anzahlung €<input id="down" type="number" min="0" value="5000"></label><label>Laufzeit in Monaten<input id="months" type="number" min="2" max="120" value="60"></label><label>Schlussrate % vom Preis<input id="balloon" type="number" min="0" max="99" value="40"></label><label>Effektivzins % p. a.<input id="interest" type="number" min="0" step=".01" value="5.99"></label></div>
-<small id="formula"></small><small>Rechenbeispiel mit frei wählbarem Zins. Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
-<div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">Vergleich + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">Vergleichsrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
+<small id="formula"></small><small>ADAC-Kredit · unverbindliches Rechenbeispiel mit deinen Einstellungen (Stand 30.12.2026). Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
+<div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">ADAC-Kredit + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">ADAC-Kreditrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
 <div id="list"></div></main>
 <script src="versicherung.js?v=1"></script><script src="modelle.js?v=5"></script>
 <script>
@@ -75,11 +75,12 @@ function render(){
   const note=x.note||[x.city,x.ez&&'EZ '+x.ez,x.mileage!=null&&x.mileage.toLocaleString('de-DE')+' km',x.features].filter(Boolean).join(' · ')
   add(card,'p',note)
   const grid=add(card,'div','');grid.className='grid'
-  for(const [label,value] of [['Vergleich + Vers.',x.total],['Inserat + Vers.',x.listed],['Versicherung / Monat',x.monthly],['Vergleich / Monat',x.calc],['Schlussrate Vergleich',x.balloon],['Inserat ab / Monat',x.rate],['Kaufpreis',x.price],['Änderung',x.delta]]){
+  for(const [label,value] of [['ADAC-Kredit + Versicherung',x.total],['Inserat + Versicherung',x.listed],['Versicherung / Monat',x.monthly],['ADAC-Kredit / Monat',x.calc],['ADAC-Schlussrate',x.balloon],['Inserat ab / Monat',x.rate],['Kaufpreis',x.price],['Änderung',x.delta]]){
    const cell=add(grid,'div','');add(cell,'small',label);add(cell,'strong',eu(value))
   }
   add(card,'small','Inserat · '+eu(x.down)+' Anzahlung · '+(x.months??'–')+' Monate · '+eu(x.final)+' Schlussrate · '+(x.interest??'–')+' % eff.')
   insuranceCard(card,x)
+  if(x.price-d>50000||x.price-d<2500||n('interest')!==5.99||({25:65,37:60,49:50,60:40,61:40,73:40})[m]!==b)add(card,'small','Eigene Beispielrechnung außerhalb der hinterlegten ADAC-Konditionen.')
   if(x.hint)add(card,'small',x.hint)
   if(x.equipment){const det=add(card,'details','');add(det,'summary','Ausstattung');add(det,'p',x.equipment)}
   const exists=saved.cars.some(y=>y.url===x.url)
