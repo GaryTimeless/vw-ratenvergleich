@@ -115,6 +115,8 @@ function card(x){
 let rows=[],shown=0
 function more(){
  $('results').insertAdjacentHTML('beforeend',rows.slice(shown,shown+40).map(card).join(''))
+ const added=[...$('results').querySelectorAll('article')].slice(shown)
+ added.forEach((a,i)=>fahrzeugFoto(a.querySelector('summary div'),rows[shown+i].URL,true))
  syncHearts()
  shown+=40
  $('next').hidden=shown>=rows.length
@@ -127,7 +129,7 @@ function render(){
  active=splitFeatures().map(normalize).filter(Boolean)
  for(const btn of $('quick').children)btn.setAttribute('aria-pressed',active.includes(normalize(btn.textContent)))
  const condition=$('filters').elements.condition.value
- rows=angebote.filter(x=>(!radius||x.Distanz<=radius)&&(condition==='all'||x.Neu===(condition==='new'))&&active.every(t=>index.get(carId(x)).includes(t))&&(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['3','4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q==='karlsruhe'?'':q))
+ rows=angebote.filter(x=>normalize(lack(x.URL).farbe||"").includes(normalize($("paint").value.trim()))&&(!radius||x.Distanz<=radius)&&(condition==='all'||x.Neu===(condition==='new'))&&active.every(t=>index.get(carId(x)).includes(t))&&(!$('saved').checked||favorites.has(carId(x)))&&(!$('region').checked||x.regional)&&(!m||(['3','4','7','T'].includes(m)?x.Modell.startsWith(m==='T'?'ID.7 Tourer':'ID.'+m):x.Modell===m))&&(!t||t===x.Art)&&ok('down',x.Anzahlung)&&ok('rate',x.Rate)&&(x.Ort+' '+x.Händler).toLowerCase().includes(q==='karlsruhe'?'':q))
  rows.sort((a,b)=>a[k]==null||b[k]==null?Number(a[k]==null)-Number(b[k]==null):(a[k]-b[k])*(s.startsWith('-')?-1:1))
  $('count').textContent=rows.length+(rows.length===1?' Angebot':' Angebote')
  $('results').textContent=rows.length?'':$('saved').checked&&$('total').textContent==='(0)'?'Noch keine Favoriten. Deaktiviere „Nur Favoriten“ und tippe bei einem Fahrzeug auf das Herz.':'Keine passenden Angebote. Erhöhe die Preisgrenze oder setze die Filter zurück.'

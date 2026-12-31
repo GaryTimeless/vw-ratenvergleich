@@ -21,13 +21,13 @@
 <label>Lokale Tarife.json laden<input id="rates" type="file" accept=".json"></label>
 <small>Modellwerte dienen zur Orientierung. EZ, Neuwert, Nutzung und Leistungen können abweichen. Monatswert = Jahresbeitrag ÷ 12. Summen enthalten weder Anzahlung noch Schlussrate. Eigene Einträge bleiben im aktuellen Browser.</small></details>
 <section><div class="grid" id="filters">
-<label>Modell / Variante<input id="model" placeholder="i4, Elroq"></label><label>EZ ab<input id="year" type="number" placeholder="2023"></label><label>km bis<input id="km" type="number" placeholder="80000"></label><label>Preis bis €<input id="price" type="number" placeholder="40000"></label><label>ADAC-Kredit bis €/Monat<input id="cap" type="number" placeholder="400"></label><label>Ausstattung · alle<input id="extras" placeholder="HUD, AHK"></label>
+<label>Außenfarbe<input id="paint" placeholder="z. B. Blau"></label><label>Modell / Variante<input id="model" placeholder="i4, Elroq"></label><label>EZ ab<input id="year" type="number" placeholder="2023"></label><label>km bis<input id="km" type="number" placeholder="80000"></label><label>Preis bis €<input id="price" type="number" placeholder="40000"></label><label>ADAC-Kredit bis €/Monat<input id="cap" type="number" placeholder="400"></label><label>Ausstattung · alle<input id="extras" placeholder="HUD, AHK"></label>
 </div><hr style="border:0;border-top:1px solid #dde6ed;margin:18px 0">
 <div class="grid" id="terms"><label>Anzahlung €<input id="down" type="number" min="0" value="5000"></label><label>Laufzeit in Monaten<input id="months" type="number" min="2" max="120" value="60"></label><label>Schlussrate % vom Preis<input id="balloon" type="number" min="0" max="99" value="40"></label><label>Effektivzins % p. a.<input id="interest" type="number" min="0" step=".01" value="5.99"></label></div>
 <small id="formula"></small><small>ADAC-Kredit · unverbindliches Rechenbeispiel mit deinen Einstellungen (Stand 30.12.2026). Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
 <div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">ADAC-Kredit + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">ADAC-Kreditrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
 <div id="sheet"></div><small>Modell antippen für Details. ¹ Laut Inserat. Versicherung als Monatsanteil des Jahresbeitrags. Summen ohne Anzahlung und Schlussrate.</small><div id="list"></div></main>
-<script src="versicherung.js?v=2"></script><script src="modelle.js?v=6"></script><script src="angebote.js"></script><script src="ausstattung.js"></script><script src="distanz.js"></script><script src="technik.js"></script><script src="gesamt.js"></script>
+<script src="bilder.js?v=1"></script><script src="foto.js"></script><script src="versicherung.js?v=2"></script><script src="modelle.js?v=6"></script><script src="angebote.js"></script><script src="ausstattung.js"></script><script src="distanz.js"></script><script src="technik.js"></script><script src="gesamt.js"></script>
 <script>
 const embedded=/*DATEN*/null
 const $=id=>document.getElementById(id),eu=n=>n==null?'offen':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),local=location.protocol==='file:'
@@ -67,7 +67,7 @@ function render(more=false){
  const n=id=>Number($(id).value),d=n('down'),b=n('balloon'),m=n('months'),i=Math.expm1(Math.log1p(n('interest')/100)/12)
  const valid=[...document.querySelectorAll('#terms input')].every(x=>x.value!==''&&x.validity.valid)
  $('formula').textContent=valid?(b?m-1+' Monatsraten und Schlussrate im letzten Monat':m+' Monatsraten ohne Schlussrate'):'Bitte die Konditionen prüfen.'
- $('source').textContent=data.date||''
+ $('source').textContent=data.date||'Inserate 29.–30.12.2026 · kein Livebestand'
  $('status').textContent=[data.status,...(data.errors||[])].filter(Boolean).join(' · ')
  const fields=words('model'),features=words('extras')
  const list=$('list');list.replaceChildren()
@@ -78,7 +78,7 @@ function render(more=false){
   const outside=x.price!=null&&(credit>50000||credit<2500)
   const calc=valid&&!outside&&credit>final?(i?(credit-final/(1+i)**m)*i/(1-(1+i)**-k):(credit-final)/k):null
   return {...x,...insured(x,calc),calc,outside,balloon:calc==null?null:final,delta:x.previous==null?null:x.price-x.previous}
- }).filter(x=>(!fields.length||fields.some(w=>norm(x.name).includes(w)))&&features.every(w=>norm([x.name,x.features,x.equipment].join(' ')).includes(w))&&(!n('year')||Number(x.ez?.slice(-4))>=n('year'))&&(!n('km')||x.mileage!=null&&x.mileage<=n('km'))&&(!n('price')||x.price!=null&&x.price<=n('price'))&&(!n('cap')||x.calc!=null&&x.calc<=n('cap')))
+ }).filter(x=>norm(lack(x.url).farbe||'').includes(norm($('paint').value))&&(!fields.length||fields.some(w=>norm(x.name).includes(w)))&&features.every(w=>norm([x.name,x.features,x.equipment].join(' ')).includes(w))&&(!n('year')||Number(x.ez?.slice(-4))>=n('year'))&&(!n('km')||x.mileage!=null&&x.mileage<=n('km'))&&(!n('price')||x.price!=null&&x.price<=n('price'))&&(!n('cap')||x.calc!=null&&x.calc<=n('cap')))
  const key=$('sort').value;rows.sort((a,b)=>(a[key]??Infinity)-(b[key]??Infinity))
  $('count').textContent=rows.length+' von '+all.length+($('scope').value==='Modell'?' Modellen':' Angeboten')
  $('sheet').replaceChildren()
@@ -87,8 +87,10 @@ function render(more=false){
  const body=add(table,'tbody','')
  for(const x of rows.slice(0,limit)){
   const card=add(list,'article',''),h=add(card,'h2',''),a=add(h,'a',x.name+' ↗');if(/^https:\/\//.test(x.url))a.href=x.url;a.target='_blank';a.rel='noopener'
+  if(x.tech)modellFoto(card,x.tech.key);else fahrzeugFoto(card,x.url)
   const tr=add(body,'tr','')
   add(add(tr,'td',''),'button',x.name).onclick=()=>card.scrollIntoView({block:'start'})
+  add(tr.cells[0],'small',lack(x.url).farbe||'')
   for(const val of [x.listed,x.total,x.monthly,x.rate,x.calc,x.down])add(tr,'td',val==null?'–':eu(val))
   add(tr,'td',x.type==='Leasing'?'entfällt':x.final==null?'–':eu(x.final))
   add(tr,'td',x.months||'–');add(tr,'td',eu(x.price));add(tr,'td',x.source)

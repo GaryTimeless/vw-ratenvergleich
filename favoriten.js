@@ -59,6 +59,7 @@ function render(){
   const loan=estimate(x)
   node(info,'small',loan?'ADAC · Beispiel mit Schlussrate':x.type)
   node(info,'h2',x.name)
+  fahrzeugFoto(info,x.url)
   node(info,'p',x.note||'')
   const actions=node(info,'div','');actions.className='line'
   if(x.url){const link=node(actions,'a','Quelle ↗');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer'}
