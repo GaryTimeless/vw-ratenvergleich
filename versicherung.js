@@ -2,7 +2,7 @@ function matchCar(car,variants){
  const canon=s=>s.toLowerCase().normalize('NFD').replace(/a6 e-tron avant/g,'a6avantetron').replace(/volkswagen/g,'vw').replace(/\+/g,'plus').replace(/[^a-z0-9]/g,'')
  const name=canon(car.name)
  const key=(car.hsnTsn||[car.hsn,car.tsn].join('/')).toUpperCase()
- const hits=variants.filter(x=>x.key.split(', ').includes(key))
+ const hits=variants.filter(x=>x.key?.split(', ').includes(key))
  if(hits.length===1)return hits[0]
  const options=(hits.length?hits:variants).filter(x=>name.startsWith(canon(x.model)))
  .sort((a,b)=>canon(b.model).length-canon(a.model).length)
@@ -26,8 +26,10 @@ function insuranceCard(card,x){
  const line=add(card,'p','')
  if(t?.year){
   line.textContent=(quotes[x.url]?'Eigener Eintrag':t.approx?'Näherung':'Modellrichtwert')+' · '+t.provider+' ab '+eu(t.year)+'/Jahr · '+(t.date||tariffs.date)
- }else line.textContent='Versicherung offen · keine Summe berechnet'
- if(x.match){
+  if(t.partial)line.textContent+=' · nur eine Schlüsselvariante geprüft'
+ }else if(t?.range)line.textContent='CHECK24 je nach Fahrzeugschlüssel · '+t.range.map(y=>eu(y/12)).join(' bis ')+' monatlich'
+ else line.textContent='Versicherung offen · keine Summe berechnet'
+ if(x.match?.key){
   const a=add(card,'a','Schlüsselvorschlag '+x.match.key+' · '+x.match.model+' ↗')
   a.href=x.match.source;a.target='_blank';a.rel='noopener noreferrer'
  }
@@ -37,7 +39,7 @@ function insuranceCard(card,x){
   const label=add(form,'label',title),el=add(label,'input','')
   el.type=type;el.value=value||'';el.required=true;return el
  }
- const code=field('HSN/TSN',quotes[x.url]?.key||x.match?.key.split(', ')[0]||x.hsnTsn)
+ const code=field('HSN/TSN',quotes[x.url]?.key||x.match?.key?.split(', ')[0]||x.hsnTsn)
  code.pattern='[0-9]{4}/[a-zA-Z0-9]{3}'
  const provider=field('Versicherer',quotes[x.url]?.provider)
  const year=field('Jahresbeitrag €',quotes[x.url]?.year,'number');year.min='0.01';year.step='0.01'

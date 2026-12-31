@@ -27,13 +27,14 @@
 <small id="formula"></small><small>ADAC-Kredit · unverbindliches Rechenbeispiel mit deinen Einstellungen (Stand 30.12.2026). Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
 <div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">ADAC-Kredit + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">ADAC-Kreditrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
 <div id="sheet"></div><small>Modell antippen für Details. ¹ Laut Inserat. Versicherung als Monatsanteil des Jahresbeitrags. Summen ohne Anzahlung und Schlussrate.</small><div id="list"></div></main>
-<script src="versicherung.js?v=1"></script><script src="modelle.js?v=6"></script><script src="angebote.js"></script><script src="ausstattung.js"></script><script src="distanz.js"></script><script src="technik.js"></script><script src="gesamt.js"></script>
+<script src="versicherung.js?v=2"></script><script src="modelle.js?v=6"></script><script src="angebote.js"></script><script src="ausstattung.js"></script><script src="distanz.js"></script><script src="technik.js"></script><script src="gesamt.js"></script>
 <script>
 const embedded=/*DATEN*/null
 const $=id=>document.getElementById(id),eu=n=>n==null?'offen':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),local=location.protocol==='file:'
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
 const seed=()=>({cars:[],date:''})
-let tariffs=/*TARIFE*/null,quotes=read('kfz:quotes',{})
+const richtwerte=[{"model":"Leapmotor B10 EU-Look","year":849,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Leapmotor C10 Pro Life","year":965,"provider":"Allianz Direct","date":"31.12.2026","partial":false},{"model":"Kia EV3 Air Long Range","year":860,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Zeekr X Long Range RWD","range":[779,1007]},{"model":"Leapmotor C10 ProMax Design RWD","year":1022,"provider":"Allianz Direct","date":"31.12.2026","partial":false},{"model":"MGS5 EV Comfort Long Range","year":934,"provider":"CosmosDirekt","date":"31.12.2026","partial":false},{"model":"CUPRA Born Endurance","year":572,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"XPENG P7+ Standard Range","year":1177,"provider":"CosmosDirekt","date":"31.12.2026","partial":false},{"model":"VW ID.4 Pro","year":739,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Škoda Elroq 85 Selection","year":691.4,"provider":"die Bayerische","date":"31.12.2026","partial":false},{"model":"Mazda6e Takumi (MJ 2027)","year":982,"provider":"CosmosDirekt","date":"31.12.2026","partial":false},{"model":"BYD Seal Comfort","year":1092,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Zeekr 7GT Business Edition RWD","year":1026,"provider":"CosmosDirekt","date":"31.12.2026","partial":false},{"model":"BYD Seal Design","year":1092,"provider":"BavariaDirekt","date":"27.–28.12.2026","partial":false},{"model":"BYD Sealion 7 Comfort","year":1524,"provider":"DA Direkt","date":"31.12.2026","partial":false},{"model":"smart #5 Pro+","year":1008,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Zeekr 7GT Long Range RWD","year":1026,"provider":"CosmosDirekt","date":"31.12.2026","partial":false},{"model":"MG IM5 Premium RWD","year":1214,"provider":"DA Direkt","date":"31.12.2026","partial":false},{"model":"VW ID.7 Pro","range":[698,703]},{"model":"Zeekr 7X Business Edition RWD","year":1617,"provider":"DA Direkt","date":"31.12.2026","partial":false},{"model":"MG IM6 Premium RWD","range":[1252,1269]},{"model":"VW ID.7 Pro S","year":714,"provider":"BarmeniaDirekt","date":"31.12.2026","partial":false},{"model":"Zeekr 7X Long Range RWD","year":1617,"provider":"DA Direkt","date":"31.12.2026","partial":false},{"model":"Zeekr 001 Business Edition RWD","year":1195,"provider":"BavariaDirekt","date":"27.–28.12.2026","partial":false},{"model":"smart #5 BRABUS","year":1302,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Mercedes CLA 250+ Coupé · Progressive","year":1026,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Mercedes CLA 250+ Shooting Brake · Progressive","year":952,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Mercedes EQE 300 Limousine · 07–10/2023","year":1261,"provider":"BavariaDirekt","date":"27.–28.12.2026","partial":false},{"model":"XPENG G6 Long Range · RWD","year":1146,"provider":"die Bayerische","date":"31.12.2026","partial":false},{"model":"XPENG P7+ Long Range · RWD","year":1202,"provider":"CosmosDirekt","date":"31.12.2026","partial":false},{"model":"XPENG G6 Standard Range · RWD","year":1146,"provider":"die Bayerische","date":"31.12.2026","partial":false},{"model":"XPENG G9 Long Range · RWD","year":1494,"provider":"DA Direkt","date":"31.12.2026","partial":false},{"model":"Audi A6 Avant e-tron performance","year":1051,"provider":"BarmeniaDirekt","date":"31.12.2026","partial":true},{"model":"Mercedes-Benz GLC 300 de 4MATIC","year":943,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Audi Q8 e-tron 55 quattro","year":1222,"provider":"die Bayerische","date":"31.12.2026","partial":false},{"model":"Leapmotor C10 Design ProMax AWD","year":1067,"provider":"Allianz Direct","date":"31.12.2026","partial":true},{"model":"Škoda Elroq RS","year":783,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Hyundai IONIQ 6 Techniq 4WD","year":1084,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"Hyundai IONIQ 5 Techniq 4WD","year":1431,"provider":"BarmeniaDirekt","date":"31.12.2026","partial":false},{"model":"BMW i4 eDrive40","year":933,"provider":"BavariaDirekt","date":"31.12.2026","partial":false},{"model":"VW ID.7 Tourer Pro","range":[709,714]}]
+let tariffs=/*TARIFE*/null||{variants:richtwerte,date:'Dezember 2026',profile:'CHECK24-Modellrichtwerte, keine individuellen Angebote. Bei mehreren Preisen ist der Fahrzeugschlüssel entscheidend.'},quotes=read('kfz:quotes',{})
 let data=embedded||read('autosuche:v1',null)||seed()
 const fav='autoauswahl:v1'
 function download(name,obj){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -74,8 +75,9 @@ function render(more=false){
  const all=combined(saved).filter(x=>($('scope').value==='star'?x.star:$('scope').value==='all'?x.source!=='Modell':x.source===$('scope').value)&&(!$('contract').value||x.type===$('contract').value)&&(!n('distance')||x.dist<=n('distance')))
  const rows=all.map(x=>{
   const final=x.price==null?null:Math.round(x.price*b)/100,credit=x.price-d,k=b?m-1:m
-  const calc=valid&&credit>final?(i?(credit-final/(1+i)**m)*i/(1-(1+i)**-k):(credit-final)/k):null
-  return {...x,...insured(x,calc),calc,balloon:final,delta:x.previous==null?null:x.price-x.previous}
+  const outside=x.price!=null&&(credit>50000||credit<2500)
+  const calc=valid&&!outside&&credit>final?(i?(credit-final/(1+i)**m)*i/(1-(1+i)**-k):(credit-final)/k):null
+  return {...x,...insured(x,calc),calc,outside,balloon:calc==null?null:final,delta:x.previous==null?null:x.price-x.previous}
  }).filter(x=>(!fields.length||fields.some(w=>norm(x.name).includes(w)))&&features.every(w=>norm([x.name,x.features,x.equipment].join(' ')).includes(w))&&(!n('year')||Number(x.ez?.slice(-4))>=n('year'))&&(!n('km')||x.mileage!=null&&x.mileage<=n('km'))&&(!n('price')||x.price!=null&&x.price<=n('price'))&&(!n('cap')||x.calc!=null&&x.calc<=n('cap')))
  const key=$('sort').value;rows.sort((a,b)=>(a[key]??Infinity)-(b[key]??Infinity))
  $('count').textContent=rows.length+' von '+all.length+($('scope').value==='Modell'?' Modellen':' Angeboten')
@@ -87,7 +89,8 @@ function render(more=false){
   const card=add(list,'article',''),h=add(card,'h2',''),a=add(h,'a',x.name+' ↗');if(/^https:\/\//.test(x.url))a.href=x.url;a.target='_blank';a.rel='noopener'
   const tr=add(body,'tr','')
   add(add(tr,'td',''),'button',x.name).onclick=()=>card.scrollIntoView({block:'start'})
-  for(const val of [x.listed,x.total,x.monthly,x.rate,x.calc,x.down,x.final])add(tr,'td',val==null?'–':eu(val))
+  for(const val of [x.listed,x.total,x.monthly,x.rate,x.calc,x.down])add(tr,'td',val==null?'–':eu(val))
+  add(tr,'td',x.type==='Leasing'?'entfällt':x.final==null?'–':eu(x.final))
   add(tr,'td',x.months||'–');add(tr,'td',eu(x.price));add(tr,'td',x.source)
   const note=x.note||[x.city,x.ez&&'EZ '+x.ez,x.mileage!=null&&x.mileage.toLocaleString('de-DE')+' km',x.features].filter(Boolean).join(' · ')
   add(card,'small',[x.source,x.type,x.dist!=null?'ca. '+Math.round(x.dist)+' km ab Karlsruhe':''].filter(Boolean).join(' · '))
@@ -96,11 +99,17 @@ function render(more=false){
   if(tech)add(card,'small','Modellangaben · '+tech)
   const grid=add(card,'div','');grid.className='grid'
   for(const [label,value] of [['ADAC-Kredit + Versicherung',x.total],['Inserat + Versicherung',x.listed],['Versicherung / Monat',x.monthly],['ADAC-Kredit / Monat',x.calc],['ADAC-Schlussrate',x.balloon],['Inserat ab / Monat',x.rate],[x.source==='Modell'?'Modellpreis':'Kaufpreis',x.price],['Änderung',x.delta]]){
+   if(x.outside&&label.startsWith('ADAC'))continue
+   if(label==='Änderung'&&value==null)continue
    const cell=add(grid,'div','');add(cell,'small',label);add(cell,'strong',eu(value))
   }
-  if(x.source!=='Modell')add(card,'small','Inserat · '+eu(x.down)+' Anzahlung · '+(x.months??'–')+' Monate · '+eu(x.final)+' Schlussrate · '+(x.interest??'–')+' % eff.')
+  if(x.type==='Leasing'){
+   add(card,'small','Leasing · '+eu(x.down)+' Sonderzahlung · '+(x.months??'–')+' Monate · Schlussrate entfällt')
+   if(x.listed!=null&&x.months>0&&x.down!=null)add(card,'strong',eu(x.listed+x.down/x.months)+' / Monat inkl. Versicherung und anteiliger Sonderzahlung')
+  }else if(x.source!=='Modell')add(card,'small','Inserat · '+eu(x.down)+' Anzahlung · '+(x.months??'–')+' Monate · '+eu(x.final)+' Schlussrate · '+(x.interest??'–')+' % eff.')
   insuranceCard(card,x)
-  if(x.price-d>50000||x.price-d<2500||n('interest')!==5.99||({25:65,37:60,49:50,60:40,61:40,73:40})[m]!==b)add(card,'small','Eigene Beispielrechnung außerhalb der hinterlegten ADAC-Konditionen.')
+  if(x.outside)add(card,'small','ADAC-Kredit · '+eu(x.price-d)+' Kreditbedarf außerhalb des hinterlegten Rahmens von 2.500 bis 50.000 €.'+(x.price-d>50000?' Mindestanzahlung '+eu(x.price-50000)+'.':''))
+  else if(n('interest')!==5.99||({25:65,37:60,49:50,60:40,61:40,73:40})[m]!==b)add(card,'small','Eigene Beispielrechnung außerhalb der hinterlegten ADAC-Konditionen.')
   if(x.hint)add(card,'small',x.hint)
   if(x.equipment){const det=add(card,'details','');add(det,'summary','Ausstattung');add(det,'p',x.equipment)}
   if(x.source==='Modell')continue
