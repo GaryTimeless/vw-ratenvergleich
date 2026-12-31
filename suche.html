@@ -1,9 +1,15 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Autosuche · Ratenvergleich</title>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Meine Autos · Kosten und Technik</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#142f48;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}main,nav{width:min(1120px,93%);margin:auto}header{background:#102b51;padding:25px 0;color:white}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a,summary{color:#006860;font-weight:650}nav a{color:#94e4db}h1{font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:-.04em}section,article,details{padding:18px;background:white;border-radius:14px;margin:14px 0;overflow-wrap:anywhere}label,small{display:block;color:#50657b;font-size:14px}button,input,select,.file,textarea{font:inherit;font-size:16px;max-width:100%;padding:9px;border:1px solid #bbced7;background:white;border-radius:8px;color:#153657}input,textarea{width:100%;display:block}button,summary,.file{cursor:pointer}button,.file{font-weight:620;background:#87eadb;border-color:#87eadb}button:disabled{background:#eee;border-color:#ddd}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}strong{font-size:21px;color:#006860}article details{padding:0}h2{font-size:20px;margin:0}p{margin:8px 0}#status{color:#854519}article .grid{margin:14px 0}#list{padding-bottom:30px}@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}section,article{padding:14px}strong{font-size:18px}}
-</style>
-<header><nav><h1>Autosuche</h1><a href="favoriten.html#evium">Meine Favoriten →</a></nav></header>
+#sheet{overflow:auto;max-height:65vh;background:white;border-radius:12px;margin:12px 0}table{border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap;width:100%}td,th{padding:10px 12px;text-align:right;border-bottom:1px solid #e1e9ee}th{position:sticky;top:0;background:#102b51;color:white;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;max-width:min(36vw,280px);white-space:normal}td:first-child{background:white;z-index:1}th:first-child{z-index:3}td button{font-size:14px;background:none;border:0;text-align:left;padding:0;color:#006860}tr:hover td{background:#e1faf5}#sheet+small{margin-bottom:16px}</style>
+<header><nav><h1>Meine Autos</h1><a href="favoriten.html#evium">Meine Favoriten →</a></nav></header>
 <main>
+<section><div class="grid">
+<label>Auswahl<select id="scope" style="width:100%"><option value="star">Meine Favoriten</option><option value="all">Alle Inserate</option><option>VW</option><option>EVium</option><option>mobile.de</option><option value="Modell">Modellvergleich</option></select></label>
+<label>Vertragsart<select id="contract" style="width:100%"><option value="">Alle</option><option>Finanzierung</option><option>Leasing</option><option>Kauf</option></select></label>
+<label>VW-Umkreis Karlsruhe<select id="distance" style="width:100%"><option value="">Alle Orte</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="150">150 km</option><option value="200">200 km</option><option value="250">250 km</option><option value="300">300 km</option><option value="400">400 km</option><option value="500">500 km</option></select></label></div>
+<small>VW-Umkreis nach Händler-PLZ, Luftlinie ab Karlsruhe. Nur VW-Inserate mit Entfernungsangabe. Modellpreise sind separat im Modellvergleich. Stand der Inserate 29.–30.12.2026.</small>
+</section>
 <details id="setup"><summary>Suchlauf in Safari vorbereiten</summary>
 <p>Eine Zeile pro Modell. Für Entfernung, Land oder weitere Kriterien die gefilterte Ergebnisadresse von mobile.de hinter dem Trennstrich einsetzen.</p>
 <textarea id="sources" rows="4" aria-label="Modelle und Suchadressen">BMW i4 | https://suchen.mobile.de/auto/bmw-i4.html</textarea>
@@ -20,13 +26,13 @@
 <div class="grid" id="terms"><label>Anzahlung €<input id="down" type="number" min="0" value="5000"></label><label>Laufzeit in Monaten<input id="months" type="number" min="2" max="120" value="60"></label><label>Schlussrate % vom Preis<input id="balloon" type="number" min="0" max="99" value="40"></label><label>Effektivzins % p. a.<input id="interest" type="number" min="0" step=".01" value="5.99"></label></div>
 <small id="formula"></small><small>ADAC-Kredit · unverbindliches Rechenbeispiel mit deinen Einstellungen (Stand 30.12.2026). Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
 <div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">ADAC-Kredit + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">ADAC-Kreditrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
-<div id="list"></div></main>
-<script src="versicherung.js?v=1"></script><script src="modelle.js?v=5"></script>
+<div id="sheet"></div><small>Modell antippen für Details. ¹ Laut Inserat. Versicherung als Monatsanteil des Jahresbeitrags. Summen ohne Anzahlung und Schlussrate.</small><div id="list"></div></main>
+<script src="versicherung.js?v=1"></script><script src="modelle.js?v=6"></script><script src="angebote.js"></script><script src="ausstattung.js"></script><script src="distanz.js"></script><script src="technik.js"></script><script src="gesamt.js"></script>
 <script>
 const embedded=/*DATEN*/null
 const $=id=>document.getElementById(id),eu=n=>n==null?'offen':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),local=location.protocol==='file:'
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
-const seed=()=>({date:'Gespeicherte mobile.de-Favoriten · 30.12.2026',cars:katalog.slice(0,13).filter(x=>x.url.includes('mobile.de/')).map(x=>({...x,features:x.note,city:x.note.split(' · ')[0],ez:x.note.match(/EZ (\d\d\/\d{4})/)?.[1],mileage:Number(x.note.match(/([\d.]+) km ·/)?.[1]?.replaceAll('.',''))||null}))})
+const seed=()=>({cars:[],date:''})
 let tariffs=/*TARIFE*/null,quotes=read('kfz:quotes',{})
 let data=embedded||read('autosuche:v1',null)||seed()
 const fav='autoauswahl:v1'
@@ -39,7 +45,7 @@ $('config').onclick=()=>{
 $('load').onchange=async e=>{
  try{const j=JSON.parse(await e.target.files[0].text())
  if(!Array.isArray(j.cars)||!j.cars.every(x=>typeof x.name==='string'&&/^https:\/\/m\.mobile\.de\/fahrzeuge\/details\.html\?id=\d+$/.test(x.url)&&Number.isFinite(x.price)))throw Error()
- data=j;try{localStorage.setItem('autosuche:v1',JSON.stringify(data))}catch{alert('Speicher voll. Treffer bleiben bis zum Neuladen sichtbar.')}render()
+ $('scope').value='mobile.de';data=j;try{localStorage.setItem('autosuche:v1',JSON.stringify(data))}catch{alert('Speicher voll. Treffer bleiben bis zum Neuladen sichtbar.')}render()
  }catch{alert('Bitte eine Treffer.json aus dem Suchlauf wählen.')}e.target.value=''
 }
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
@@ -53,7 +59,9 @@ $('rates').onchange=async e=>{
  }catch{alert('Bitte die lokale Tarife.json auswählen.')}
 }
 if(!tariffs)$('sort').value='calc'
-function render(){
+let limit=24
+function render(more=false){
+ if(more!==true)limit=24
  $('profile').textContent=tariffs?tariffs.date+' · '+tariffs.profile:'Ohne Tarifdatei kannst du pro Inserat einen Jahresbeitrag eintragen.' 
  const n=id=>Number($(id).value),d=n('down'),b=n('balloon'),m=n('months'),i=Math.expm1(Math.log1p(n('interest')/100)/12)
  const valid=[...document.querySelectorAll('#terms input')].every(x=>x.value!==''&&x.validity.valid)
@@ -63,36 +71,51 @@ function render(){
  const fields=words('model'),features=words('extras')
  const list=$('list');list.replaceChildren()
  const saved=read(fav,{cars:[],seen:[]})
- const rows=data.cars.map(x=>{
-  const final=Math.round(x.price*b)/100,credit=x.price-d,k=b?m-1:m
+ const all=combined(saved).filter(x=>($('scope').value==='star'?x.star:$('scope').value==='all'?x.source!=='Modell':x.source===$('scope').value)&&(!$('contract').value||x.type===$('contract').value)&&(!n('distance')||x.dist<=n('distance')))
+ const rows=all.map(x=>{
+  const final=x.price==null?null:Math.round(x.price*b)/100,credit=x.price-d,k=b?m-1:m
   const calc=valid&&credit>final?(i?(credit-final/(1+i)**m)*i/(1-(1+i)**-k):(credit-final)/k):null
   return {...x,...insured(x,calc),calc,balloon:final,delta:x.previous==null?null:x.price-x.previous}
- }).filter(x=>(!fields.length||fields.some(w=>norm(x.name).includes(w)))&&features.every(w=>norm([x.name,x.features,x.equipment].join(' ')).includes(w))&&(!n('year')||Number(x.ez?.slice(-4))>=n('year'))&&(!n('km')||x.mileage!=null&&x.mileage<=n('km'))&&(!n('price')||x.price<=n('price'))&&(!n('cap')||x.calc!=null&&x.calc<=n('cap')))
+ }).filter(x=>(!fields.length||fields.some(w=>norm(x.name).includes(w)))&&features.every(w=>norm([x.name,x.features,x.equipment].join(' ')).includes(w))&&(!n('year')||Number(x.ez?.slice(-4))>=n('year'))&&(!n('km')||x.mileage!=null&&x.mileage<=n('km'))&&(!n('price')||x.price!=null&&x.price<=n('price'))&&(!n('cap')||x.calc!=null&&x.calc<=n('cap')))
  const key=$('sort').value;rows.sort((a,b)=>(a[key]??Infinity)-(b[key]??Infinity))
- $('count').textContent=rows.length+' von '+data.cars.length+' Angeboten'
- for(const x of rows){
-  const card=add(list,'article',''),h=add(card,'h2',''),a=add(h,'a',x.name+' ↗');a.href=x.url;a.target='_blank';a.rel='noopener'
+ $('count').textContent=rows.length+' von '+all.length+($('scope').value==='Modell'?' Modellen':' Angeboten')
+ $('sheet').replaceChildren()
+ const table=add($('sheet'),'table',''),head=add(add(table,'thead',''),'tr','')
+ for(const label of ['Auto','Inserat + Vers.','ADAC + Vers.','Versicherung','Inserat / Monat','ADAC / Monat','Anzahlung¹','Schlussrate¹','Monate¹','Preis','Quelle'])add(head,'th',label)
+ const body=add(table,'tbody','')
+ for(const x of rows.slice(0,limit)){
+  const card=add(list,'article',''),h=add(card,'h2',''),a=add(h,'a',x.name+' ↗');if(/^https:\/\//.test(x.url))a.href=x.url;a.target='_blank';a.rel='noopener'
+  const tr=add(body,'tr','')
+  add(add(tr,'td',''),'button',x.name).onclick=()=>card.scrollIntoView({block:'start'})
+  for(const val of [x.listed,x.total,x.monthly,x.rate,x.calc,x.down,x.final])add(tr,'td',val==null?'–':eu(val))
+  add(tr,'td',x.months||'–');add(tr,'td',eu(x.price));add(tr,'td',x.source)
   const note=x.note||[x.city,x.ez&&'EZ '+x.ez,x.mileage!=null&&x.mileage.toLocaleString('de-DE')+' km',x.features].filter(Boolean).join(' · ')
+  add(card,'small',[x.source,x.type,x.dist!=null?'ca. '+Math.round(x.dist)+' km ab Karlsruhe':''].filter(Boolean).join(' · '))
   add(card,'p',note)
+  const tech=techInfo(x)
+  if(tech)add(card,'small','Modellangaben · '+tech)
   const grid=add(card,'div','');grid.className='grid'
-  for(const [label,value] of [['ADAC-Kredit + Versicherung',x.total],['Inserat + Versicherung',x.listed],['Versicherung / Monat',x.monthly],['ADAC-Kredit / Monat',x.calc],['ADAC-Schlussrate',x.balloon],['Inserat ab / Monat',x.rate],['Kaufpreis',x.price],['Änderung',x.delta]]){
+  for(const [label,value] of [['ADAC-Kredit + Versicherung',x.total],['Inserat + Versicherung',x.listed],['Versicherung / Monat',x.monthly],['ADAC-Kredit / Monat',x.calc],['ADAC-Schlussrate',x.balloon],['Inserat ab / Monat',x.rate],[x.source==='Modell'?'Modellpreis':'Kaufpreis',x.price],['Änderung',x.delta]]){
    const cell=add(grid,'div','');add(cell,'small',label);add(cell,'strong',eu(value))
   }
-  add(card,'small','Inserat · '+eu(x.down)+' Anzahlung · '+(x.months??'–')+' Monate · '+eu(x.final)+' Schlussrate · '+(x.interest??'–')+' % eff.')
+  if(x.source!=='Modell')add(card,'small','Inserat · '+eu(x.down)+' Anzahlung · '+(x.months??'–')+' Monate · '+eu(x.final)+' Schlussrate · '+(x.interest??'–')+' % eff.')
   insuranceCard(card,x)
   if(x.price-d>50000||x.price-d<2500||n('interest')!==5.99||({25:65,37:60,49:50,60:40,61:40,73:40})[m]!==b)add(card,'small','Eigene Beispielrechnung außerhalb der hinterlegten ADAC-Konditionen.')
   if(x.hint)add(card,'small',x.hint)
   if(x.equipment){const det=add(card,'details','');add(det,'summary','Ausstattung');add(det,'p',x.equipment)}
+  if(x.source==='Modell')continue
   const exists=saved.cars.some(y=>y.url===x.url)
   const btn=add(card,'button',local?'Favorit exportieren':exists?'✓ Gespeichert':'+ Favorit');btn.disabled=!local&&exists
   btn.onclick=()=>{
-   const car={name:x.name,url:x.url,price:x.price,type:x.rate?'Finanzierung':'Kauf',condition:'electric',note:[note,x.equipment].filter(Boolean).join(' · ')}
+   const car={name:x.name,url:x.url,price:x.price,type:x.type||(x.rate?'Finanzierung':'Kauf'),km:x.km,condition:'electric',note:[note,x.equipment].filter(Boolean).join(' · ')}
    for(const k of ['down','months','rate','interest','final'])if(x[k]!=null)car[k]=x[k]
    if(local)return download('Favorit.json',[car])
    const state=read(fav,{cars:[],seen:[]});if(!state.cars.some(y=>y.url===car.url))state.cars.push(car)
    localStorage.setItem(fav,JSON.stringify(state));render()
   }
  }
+ if(rows.length>limit)for(const parent of [list,$('sheet')])add(parent,'button','Weitere Angebote').onclick=()=>{limit+=24;render(true)}
+ if(!rows.length)add(list,'p','Keine Treffer. Auswahl oder Filter ändern.')
 }
 document.querySelectorAll('section input,select').forEach(el=>el.oninput=render)
 window.addEventListener('storage',render)
