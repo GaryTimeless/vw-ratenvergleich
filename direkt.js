@@ -15,15 +15,32 @@
   const sets=selected.map(c=>{
    const groups=equipment.vehicles[carId(c)]||{}
    const ids=new Set(Object.entries(groups).filter(([name])=>name!=='Inseratstitel').flatMap(([,items])=>items))
-   return ids.size?ids:null
+   if(!ids.size)return null
+   const map=new Map()
+   for(const id of ids){
+    const raw=equipment.labels[id]
+    const [title,value]=Object.hasOwn(zuordnung,raw)?zuordnung[raw]:[raw,'']
+    if(!map.has(title))map.set(title,{ids:[],values:new Set()})
+    const cell=map.get(title)
+    cell.ids.push(id)
+    if(value)cell.values.add(value)
+   }
+   for(const cell of map.values())cell.text=[...cell.values].sort().join(' · ')||'✓'
+   return map
   })
   const known=sets.filter(Boolean)
   const search=$('findFeature').value.split(',').map(normalize).filter(Boolean)
   const mode=$('mode').value
-  const items=[...new Set(known.flatMap(s=>[...s]))].map(id=>({id,count:known.filter(s=>s.has(id)).length}))
-    .filter(({id,count})=> (!search.length||search.some(q=>terms[id].includes(q)))&&
-     (mode==='all'||mode==='diff'&&count<known.length||mode==='only'&&count===1&&known.length===sets.length||mode==='same'&&count===sets.length))
-    .sort((a,b)=>a.count-b.count||equipment.labels[a.id].localeCompare(equipment.labels[b.id],'de'))
+  const items=[...new Set(known.flatMap(s=>[...s.keys()]))].map(title=>{
+   const cells=known.map(s=>s.get(title))
+   const count=cells.filter(Boolean).length
+   const diff=new Set(cells.map(c=>c?.text)).size>1
+   const matches=!search.length||search.some(q=>normalize(title).includes(q)||cells.some(c=>c&&
+    (normalize(c.text).includes(q)||c.ids.some(id=>terms[id].includes(q)))))
+   return {title,count,diff,matches}
+  }).filter(({count,diff,matches})=>matches&&(mode==='all'||mode==='diff'&&diff||
+    mode==='only'&&count===1&&known.length===sets.length||mode==='same'&&!diff&&count===sets.length))
+    .sort((a,b)=>a.count-b.count||a.title.localeCompare(b.title,'de'))
   $('summaryCmp').textContent=items.length+' Merkmale · '+known.length+' von '+sets.length+' Ausstattungslisten verfügbar'
   const table=add(grid,'table'),head=add(add(table,'thead'),'tr')
   add(head,'th','Fahrzeug / Inserat')
@@ -39,10 +56,16 @@
    values.forEach(v=>add(tr,'td',v))
    return tr
   }
-  for(const {id,count} of items){
+  for(const {title,count} of items){
    const unique=count===1&&known.length===sets.length
-   const tr=row(equipment.labels[id],sets.map(s=>!s?'?':s.has(id)?unique?'✓ nur hier':'✓':'–'))
-   sets.forEach((s,i)=>tr.cells[i+1].className=s?.has(id)?unique?'yes only':'yes':'missing')
+   const tr=row(title,sets.map(s=>!s?'?':s.has(title)?s.get(title).text+(unique?' · nur hier':''):'–'))
+   sets.forEach((s,i)=>{
+    const cell=s?.get(title),td=tr.cells[i+1]
+    td.className=cell?unique?'yes only':'yes':'missing'
+    if(cell&&$('original').checked)for(const id of cell.ids){
+     if(cell.ids.length>1||equipment.labels[id]!==title)add(td,'small',equipment.labels[id])
+    }
+   })
   }
   for(const [name,get] of [
    ['Kaufpreis',x=>eur(x.Kaufpreis)],['Farbe',x=>lack(x.URL).farbe||'–'],
@@ -77,6 +100,7 @@
   init();dlg.showModal()
  }
  $('cmpClose').onclick=()=>dlg.close()
+ $('original').onchange=draw
  $('mode').onchange=draw
  $('findFeature').oninput=e=>{e.stopPropagation();draw()}
  dlg.addEventListener('input',e=>e.stopPropagation())
