@@ -4,15 +4,56 @@
  const add=(parent,tag,text='')=>{
   const e=document.createElement(tag);e.textContent=text;parent.append(e);return e
  }
+ let result=null,active=null,raw=false
+ function resetKI(){
+  active?.abort()
+  active=result=null
+  raw=false
+  $('kiInfo').textContent=''
+  $('askKI').disabled=false
+  $('rawCmp').hidden=true
+ }
+ async function startKI(){
+  const selected=cars.filter(c=>chosen.has(carId(c)))
+  if(selected.length<2||active)return
+  resetKI()
+  const run=active=new AbortController()
+  $('askKI').disabled=true
+  $('kiInfo').textContent='KI vergleicht '+selected.length+' Inserate über OpenRouter … Bis dahin siehst du die lokale Tabelle.'
+  draw()
+  try{
+   const data=await kiVergleich(selected,AbortSignal.any([run.signal,AbortSignal.timeout(110000)]))
+   if(active!==run)return
+   result=data
+   $('rawCmp').hidden=false
+   $('rawCmp').textContent='Alle VW-Daten'
+   $('kiInfo').textContent=data.info
+   draw()
+  }catch(e){
+   if(active===run)$('kiInfo').textContent='Lokale Tabelle · '+(e instanceof TypeError?'Mac-Dienst nicht erreichbar. Lokalen Netzwerkzugriff im Browser erlauben.':e.message)
+  }finally{
+   if(active===run){active=null;$('askKI').disabled=false}
+  }
+ }
+ $('askKI').onclick=startKI
+ $('rawCmp').onclick=()=>{
+  raw=!raw
+  $('rawCmp').textContent=raw?'Zur KI-Tabelle':'Alle VW-Daten'
+  $('kiInfo').textContent=raw?'Lokale Tabelle · vollständige VW-Liste':result.info
+  draw()
+ }
+ dlg.addEventListener('close',resetKI)
  function draw(){
   const selected=cars.filter(c=>chosen.has(carId(c)))
+  $('askKI').hidden=selected.length<2
   $('choose').textContent='Auswahl ('+selected.length+'/'+cars.length+')'
   grid.replaceChildren()
   if(selected.length<2){
    $('summaryCmp').textContent=cars.length<2?'Markiere mindestens zwei Fahrzeuge mit dem Herz auf der VW-Seite.':'Wähle mindestens zwei Fahrzeuge aus.'
    return
   }
-  const sets=selected.map(c=>{
+  const ai=result&&!raw
+  const sets=ai?result.sets:selected.map(c=>{
    const groups=equipment.vehicles[carId(c)]||{}
    const ids=new Set(Object.entries(groups).filter(([name])=>name!=='Inseratstitel').flatMap(([,items])=>items))
    if(!ids.size)return null
@@ -40,7 +81,7 @@
    return {title,count,diff,matches}
   }).filter(({count,diff,matches})=>matches&&(mode==='all'||mode==='diff'&&diff||
     mode==='only'&&count===1&&known.length===sets.length||mode==='same'&&!diff&&count===sets.length))
-    .sort((a,b)=>a.count-b.count||a.title.localeCompare(b.title,'de'))
+    .sort((a,b)=>ai?0:a.count-b.count||a.title.localeCompare(b.title,'de'))
   $('summaryCmp').textContent=items.length+' Merkmale · '+known.length+' von '+sets.length+' Ausstattungslisten verfügbar'
   const table=add(grid,'table'),head=add(add(table,'thead'),'tr')
   add(head,'th','Fahrzeug / Inserat')
@@ -57,13 +98,13 @@
    return tr
   }
   for(const {title,count} of items){
-   const unique=count===1&&known.length===sets.length
+   const unique=!ai&&count===1&&known.length===sets.length
    const tr=row(title,sets.map(s=>!s?'?':s.has(title)?s.get(title).text+(unique?' · nur hier':''):'–'))
    sets.forEach((s,i)=>{
     const cell=s?.get(title),td=tr.cells[i+1]
     td.className=cell?unique?'yes only':'yes':'missing'
     if(cell&&$('original').checked)for(const id of cell.ids){
-     if(cell.ids.length>1||equipment.labels[id]!==title)add(td,'small',equipment.labels[id])
+     if(ai||cell.ids.length>1||equipment.labels[id]!==title)add(td,'small',equipment.labels[id])
     }
    })
   }
@@ -73,6 +114,8 @@
    ['Kilometerstand',x=>x.km==null?'–':num(x.km)+' km'],['Akku',x=>x.kWh?num(x.kWh)+' kWh':'–'],
    ['Ab Karlsruhe',x=>x.Distanz==null?'–':Math.round(x.Distanz)+' km'],
    ['Vertrag',x=>x.Beispiel?'ADAC-Beispiel':x.Art==='Credit'?'Finanzierung':x.Art==='Lease'?'Leasing':'–'],
+   ['Produkt',x=>x.Produkt||'–'],['Rate',x=>eur(x.Rate)],['Anzahl Raten',x=>x.Ratenzahl??'–'],
+   ['Effektivzins',x=>x.Effektivzins!=null?num(x.Effektivzins)+' %':'–'],['km/Jahr',x=>x.kmJahr??'–'],['Gesamtbetrag',x=>eur(x.Gesamt)],
    ['Einmalzahlung',x=>eur(x.Anzahlung)],['Monate',x=>x.Monate||'–'],['Schlussrate',x=>x.Art==='Lease'?'entfällt':eur(x.Schlussrate)]
   ]){
    const values=selected.map(get)
@@ -82,13 +125,14 @@
   grid.scrollTop=grid.scrollLeft=0
  }
  function init(){
+  resetKI()
   cars=angebote.filter(x=>favorites.has(carId(x)))
   chosen=new Set(cars.map(carId))
   pick.replaceChildren()
   for(const c of cars){
    const label=add(pick,'label'),cb=add(label,'input')
    cb.type='checkbox';cb.checked=true
-   cb.onchange=()=>{chosen[cb.checked?'add':'delete'](carId(c));draw()}
+   cb.onchange=()=>{resetKI();chosen[cb.checked?'add':'delete'](carId(c));draw()}
    label.append(c.Modell+' · '+c.Ort+' · '+eur(c.Rate)+' · '+eur(c.Kaufpreis))
   }
   draw()
@@ -97,7 +141,7 @@
  $('compare').onclick=()=>{
   pick.hidden=true;$('choose').setAttribute('aria-expanded','false')
   $('mode').value='diff';$('findFeature').value=''
-  init();dlg.showModal()
+  init();dlg.showModal();startKI()
  }
  $('cmpClose').onclick=()=>dlg.close()
  $('original').onchange=draw
