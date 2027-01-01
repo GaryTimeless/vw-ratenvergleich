@@ -104,7 +104,7 @@ function card(x){
  const item=(k,v)=>'<div><small>'+k+'</small>'+v+'</div>'
  return `<article><button type="button" class="heart" data-id="${carId(x)}" aria-label="Favorit für ${esc(x.Modell)} in ${esc(x.Ort)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7-1 12 6 17-1 26 5 21 12Z"/></svg></button><details><summary>
  <div><b>${esc(x.Modell)}</b><small>${esc(x.Ort)} · ${x.Distanz==null?'Entfernung offen':'ca. '+Math.round(x.Distanz)+' km ab Karlsruhe'}</small><span class="kind${x.Neu?' new':''}">${x.Neu?'Neuwagen':'Gebraucht · EZ '+x.EZ.split('-').reverse().join('/')}</span></div>
- <div><small>${label} / Monat</small><strong class="rate">${eur(x.Rate)}</strong></div>
+ <div><small>${label} / Monat${credit&&x.Effektivzins!=null?" · "+num(x.Effektivzins)+" % eff.":""}</small><strong class="rate">${eur(x.Rate)}</strong></div>
  ${item(credit?'Anzahlung':'Sonderzahlung',eur(x.Anzahlung))}
  ${credit?item('Schlussrate',eur(x.Schlussrate)):item('Gesamt',x.Art==='Lease'&&Math.abs(+x.Anzahlung+x.Ratenzahl*x.Rate-x.Gesamt)>1?'Bei VW prüfen':eur(x.Gesamt))}
  <div class="term"><small>${x.Monate?x.Monate+' Monate':'Laufzeit offen'}</small>${x.Beispiel?'ohne km-Vorgabe':num(x.kmJahr)+' km/Jahr'}</div></summary>

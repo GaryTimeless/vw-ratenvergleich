@@ -8,7 +8,7 @@
 <label>Auswahl<select id="scope" style="width:100%"><option value="star">Meine Favoriten</option><option value="all">Alle Inserate</option><option>VW</option><option>EVium</option><option>mobile.de</option><option value="Modell">Modellvergleich</option></select></label>
 <label>Vertragsart<select id="contract" style="width:100%"><option value="">Alle</option><option>Finanzierung</option><option>Leasing</option><option>Kauf</option></select></label>
 <label>VW-Umkreis Karlsruhe<select id="distance" style="width:100%"><option value="">Alle Orte</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="150">150 km</option><option value="200">200 km</option><option value="250">250 km</option><option value="300">300 km</option><option value="400">400 km</option><option value="500">500 km</option></select></label></div>
-<small>VW-Umkreis nach Händler-PLZ, Luftlinie ab Karlsruhe. Nur VW-Inserate mit Entfernungsangabe. Modellpreise sind separat im Modellvergleich. Stand der Inserate 29.–30.12.2026.</small>
+<small>VW-Umkreis nach Händler-PLZ, Luftlinie ab Karlsruhe. Nur VW-Inserate mit Entfernungsangabe. Modellpreise sind separat im Modellvergleich. VW-Stand 01.01.2027 · übrige Inserate 29.–30.12.2026.</small>
 </section>
 <details id="setup"><summary>Suchlauf in Safari vorbereiten</summary>
 <p>Eine Zeile pro Modell. Für Entfernung, Land oder weitere Kriterien die gefilterte Ergebnisadresse von mobile.de hinter dem Trennstrich einsetzen.</p>
@@ -27,7 +27,7 @@
 <small id="formula"></small><small>ADAC-Kredit · unverbindliches Rechenbeispiel mit deinen Einstellungen (Stand 30.12.2026). Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
 <div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">ADAC-Kredit + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">ADAC-Kreditrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
 <div id="sheet"></div><small>Modell antippen für Details. ¹ Laut Inserat. Versicherung als Monatsanteil des Jahresbeitrags. Summen ohne Anzahlung und Schlussrate.</small><div id="list"></div></main>
-<script src="bilder.js?v=1"></script><script src="foto.js"></script><script src="versicherung.js?v=2"></script><script src="modelle.js?v=6"></script><script src="angebote.js"></script><script src="ausstattung.js"></script><script src="distanz.js"></script><script src="technik.js"></script><script src="gesamt.js"></script>
+<script src="bilder.js?v=20270101"></script><script src="foto.js"></script><script src="versicherung.js?v=2"></script><script src="modelle.js?v=6"></script><script src="angebote.js?v=20270101"></script><script src="ausstattung.js?v=20270101"></script><script src="distanz.js"></script><script src="technik.js"></script><script src="gesamt.js"></script>
 <script>
 const embedded=/*DATEN*/null
 const $=id=>document.getElementById(id),eu=n=>n==null?'offen':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}),local=location.protocol==='file:'
@@ -67,7 +67,7 @@ function render(more=false){
  const n=id=>Number($(id).value),d=n('down'),b=n('balloon'),m=n('months'),i=Math.expm1(Math.log1p(n('interest')/100)/12)
  const valid=[...document.querySelectorAll('#terms input')].every(x=>x.value!==''&&x.validity.valid)
  $('formula').textContent=valid?(b?m-1+' Monatsraten und Schlussrate im letzten Monat':m+' Monatsraten ohne Schlussrate'):'Bitte die Konditionen prüfen.'
- $('source').textContent=data.date||'Inserate 29.–30.12.2026 · kein Livebestand'
+ $('source').textContent=data.date||'VW 01.01.2027 · übrige Inserate 29.–30.12.2026 · kein Livebestand'
  $('status').textContent=[data.status,...(data.errors||[])].filter(Boolean).join(' · ')
  const fields=words('model'),features=words('extras')
  const list=$('list');list.replaceChildren()
