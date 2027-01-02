@@ -23,7 +23,7 @@
 <section><div class="grid" id="filters">
 <label>Außenfarbe<input id="paint" placeholder="z. B. Blau"></label><label>Modell / Variante<input id="model" placeholder="i4, Elroq"></label><label>EZ ab<input id="year" type="number" placeholder="2023"></label><label>km bis<input id="km" type="number" placeholder="80000"></label><label>Preis bis €<input id="price" type="number" placeholder="40000"></label><label>ADAC-Kredit bis €/Monat<input id="cap" type="number" placeholder="400"></label><label>Ausstattung · alle<input id="extras" placeholder="HUD, AHK"></label>
 </div><hr style="border:0;border-top:1px solid #dde6ed;margin:18px 0">
-<div class="grid" id="terms"><label>Anzahlung €<input id="down" type="number" min="0" value="5000"></label><label>Laufzeit in Monaten<input id="months" type="number" min="2" max="120" value="60"></label><label>Schlussrate % vom Preis<input id="balloon" type="number" min="0" max="99" value="40"></label><label>Effektivzins % p. a.<input id="interest" type="number" min="0" step=".01" value="5.99"></label></div>
+<div class="grid" id="terms"><label>Anzahlung €<input id="down" type="number" min="0" value="5000"></label><label>Laufzeit in Monaten<input id="months" type="number" min="2" max="120" value="60"></label><label>Schlussrate % vom Nettodarlehen<input id="balloon" type="number" min="0" max="99" value="40"></label><label>Effektivzins % p. a.<input id="interest" type="number" min="0" step=".01" value="5.99"></label></div>
 <small id="formula"></small><small>ADAC-Kredit · unverbindliches Rechenbeispiel mit deinen Einstellungen (Stand 30.12.2026). Inseratsraten haben eigene Konditionen. Aktive Filter schließen unbekannte Werte aus.</small></section>
 <div class="row"><h2 id="count"></h2><select id="sort" aria-label="Sortierung"><option value="total">ADAC-Kredit + Versicherung ↑</option><option value="listed">Inserat + Versicherung ↑</option><option value="monthly">Versicherung ↑</option><option value="calc">ADAC-Kreditrate ↑</option><option value="rate">Inseratsrate ↑</option><option value="price">Kaufpreis ↑</option><option value="mileage">Kilometer ↑</option><option value="delta">Preisänderung ↑</option></select></div>
 <div id="sheet"></div><small>Modell antippen für Details. ¹ Laut Inserat. Versicherung als Monatsanteil des Jahresbeitrags. Summen ohne Anzahlung und Schlussrate.</small><div id="list"></div></main>
@@ -74,7 +74,7 @@ function render(more=false){
  const saved=read(fav,{cars:[],seen:[]})
  const all=combined(saved).filter(x=>($('scope').value==='star'?x.star:$('scope').value==='all'?x.source!=='Modell':x.source===$('scope').value)&&(!$('contract').value||x.type===$('contract').value)&&(!n('distance')||x.dist<=n('distance')))
  const rows=all.map(x=>{
-  const final=x.price==null?null:Math.round(x.price*b)/100,credit=x.price-d,k=b?m-1:m
+  const credit=x.price-d,final=x.price==null?null:Math.round(credit*b)/100,k=b?m-1:m
   const outside=x.price!=null&&(credit>50000||credit<2500)
   const calc=valid&&!outside&&credit>final?(i?(credit-final/(1+i)**m)*i/(1-(1+i)**-k):(credit-final)/k):null
   return {...x,...insured(x,calc),calc,outside,balloon:calc==null?null:final,delta:x.previous==null?null:x.price-x.previous}
